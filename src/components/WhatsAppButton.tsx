@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+import { useMatch } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { getEmpresaBySlug } from '@/data/empresas';
 
@@ -33,17 +33,34 @@ export function WhatsAppButton({ whatsapp, mensagem, size = 'md', className = ''
 }
 
 export function WhatsAppFloating() {
-  const { pathname } = useLocation();
-  const roofSlug = pathname.match(/^\/(?:empresa|perfil)\/(alpha-telhados-curitiba|acquatec-calhas-telhados-curitiba)\/?$/)?.[1];
-  const roofing = roofSlug ? getEmpresaBySlug(roofSlug) : undefined;
-  const isEngeum = /\/(empresa|perfil)\/engeum-engenharia\/?$/.test(pathname);
+  const empresaMatch = useMatch('/empresa/:slug');
+  const perfilMatch = useMatch('/perfil/:slug');
+  const toldosMatch = useMatch('/toldos-soares-curitiba');
+  const laercioMatch = useMatch('/pai-laercio-curitiba');
+  const slug = empresaMatch?.params.slug ?? perfilMatch?.params.slug ??
+    (toldosMatch ? 'toldos-soares-curitiba' : laercioMatch ? 'pai-laercio-centro-sagrado-coracao-jesus-curitiba' : undefined);
+  const isProfile = Boolean(empresaMatch || perfilMatch || toldosMatch || laercioMatch);
+  const empresa = slug ? getEmpresaBySlug(slug) : undefined;
+  const number = empresa?.whatsapp?.replace(/\D/g, '');
+
+  // Nunca mande o visitante de uma ficha para o número geral por falta de contato.
+  if (isProfile && (!empresa || !number || !/^55\d{10,11}$/.test(number))) return null;
+
+  const message = empresa?.slug === 'engeum-engenharia'
+    ? 'Olá! Vi o perfil da Engeum Engenharia no Serviços no Bairro e gostaria de conversar sobre meu projeto.'
+    : empresa ? `Olá! Vi o anúncio de ${empresa.nome} no Serviços no Bairro e gostaria de mais informações.` : '';
+  const href = empresa
+    ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+    : 'https://wa.me/5541985171966?text=Olá! Preciso de atendimento urgente. [via botão flutuante - servicosnobairro.com.br]';
+
   return (
     <a
-      href={roofing ? `https://wa.me/${roofing.whatsapp}?text=${encodeURIComponent(`Olá! Vi o perfil da ${roofing.nome} no Serviços no Bairro e gostaria de pedir um orçamento.`)}` : isEngeum ? `https://wa.me/5541996646761?text=${encodeURIComponent("Olá! Vi o perfil da Engeum Engenharia no Serviços no Bairro e gostaria de conversar sobre meu projeto.")}` : "https://wa.me/5541985171966?text=Olá! Preciso de atendimento urgente. [via botão flutuante - servicosnobairro.com.br]"}
+      href={href}
+      data-whatsapp-floating
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg hover:bg-accent/90 transition-all hover:scale-110"
-      aria-label="Contato via WhatsApp"
+      aria-label={empresa ? `Falar com ${empresa.nome} pelo WhatsApp` : "Contato via WhatsApp"}
     >
       <MessageCircle className="h-7 w-7" />
     </a>
