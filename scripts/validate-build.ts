@@ -5,6 +5,8 @@
 
 import fs from 'fs';
 import path from 'path';
+import { JSDOM } from 'jsdom';
+import { getEmpresaBySlug } from '../src/data/empresas';
 import { getIndexableRoutes } from '../src/data/routes-indexaveis';
 import { hubsCuritiba } from '../src/data/hubs-curitiba';
 
@@ -160,6 +162,31 @@ async function validate() {
     console.log(`     • H1:          "${h1}"`);
     console.log(`     • JSON-LD:     OK`);
   }
+
+  // Garantir que cada anúncio pré-renderizado usa só o contato da própria ficha.
+  const profiles = routes.filter((route) => /^\/empresa\/[^/]+\/?$/.test(route));
+  for (const route of profiles) {
+    const slug = route.split('/')[2];
+    const empresa = getEmpresaBySlug(slug);
+    if (!empresa) throw new Error(`Ficha sem cadastro: ${route}`);
+    const number = empresa.whatsapp?.replace(/\D/g, '');
+    const html = fs.readFileSync(path.join(distDir, route.slice(1), 'index.html'), 'utf-8');
+    const dom = new JSDOM(html);
+    const buttons = dom.window.document.querySelectorAll('a[data-whatsapp-floating]');
+    const href = buttons[0]?.getAttribute('href');
+    dom.window.close();
+    const expectsButton = number && /^55\d{10,11}$/.test(number);
+    if (expectsButton ? (buttons.length !== 1 || !href?.startsWith(`https://wa.me/${number}?text=`)) : buttons.length !== 0) {
+      throw new Error(`WhatsApp flutuante diverge do contato da ficha: ${route}`);
+    }
+  }
+  const home = new JSDOM(fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8'));
+  const homeButton = home.window.document.querySelector('a[data-whatsapp-floating]');
+  if (!homeButton?.getAttribute('href')?.startsWith('https://wa.me/5541985171966?')) {
+    throw new Error('O WhatsApp geral da home foi alterado.');
+  }
+  home.window.close();
+  console.log(`  ✅ WhatsApp flutuante conferido em ${profiles.length} fichas e na home.`);
 
   console.log('\n✅ Verificações automatizadas concluídas. QA visual e revisão editorial não são substituídas por este teste.\n');
 }
