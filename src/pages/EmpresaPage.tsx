@@ -103,6 +103,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
 
   const handleWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!empresa.whatsapp) return;
     const msg = `Olá! Vi o cadastro da ${empresa.nome} no Serviços no Bairro.\n\nPreciso de: ${formData.problema || (isEngeum ? 'projeto de engenharia e construção a seco' : isRoofingListing ? 'serviço de calhas, telhado ou cobertura' : 'serviço de desentupimento/encanamento')}\nBairro: ${formData.bairro}\nMeu nome: ${formData.nome}\n${formData.descricao ? `Descrição: ${formData.descricao}` : ''}\nUrgência: ${formData.urgencia}\n[via formulário perfil - servicosnobairro.com.br]`;
     window.open(`https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
   };
@@ -222,18 +223,25 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
               </div>
 
               <div className="flex flex-wrap gap-2 mt-4">
+                {empresa.whatsapp && (
                 <WhatsAppButton
                   whatsapp={empresa.whatsapp}
                   mensagem={isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
                   size="lg"
                   label="CHAMAR NO WHATSAPP"
                 />
+                )}
+                {empresa.telefone && (
                 <a
                   href={`tel:${empresa.telefone.replace(/\D/g, '')}`}
                   className="inline-flex items-center gap-2 h-12 px-6 rounded-lg border-2 border-destructive text-destructive font-bold hover:bg-destructive hover:text-destructive-foreground transition-colors"
                 >
                   <Phone className="h-5 w-5" /> {empresa.atendeEmergencia ? <><AlertTriangle className="h-4 w-4" /> LIGAR EMERGÊNCIA</> : "LIGAR PARA A EMPRESA"}
                 </a>
+                )}
+                {isEngeum && empresa.site && (
+                  <a href={empresa.site} className="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">SITE OFICIAL DA ENGEUM</a>
+                )}
                 {empresa.email && (
                   <a
                     href={`mailto:${empresa.email}`}
@@ -635,7 +643,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                   <Phone className="h-4 w-4 mt-0.5 text-muted-foreground" />
                   <div>
                     <div className="font-medium text-sm">Contatos</div>
-                    <div className="text-xs text-muted-foreground">{empresa.telefone}</div>
+                    {empresa.telefone && <div className="text-xs text-muted-foreground">{empresa.telefone}</div>}
                     {empresa.email && <div className="text-xs text-muted-foreground">{empresa.email}</div>}
                   </div>
                 </div>
@@ -652,7 +660,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
             </Card>
 
             {/* Contact Form */}
-            {!isBeautyStore && <Card>
+            {!isBeautyStore && empresa.whatsapp && <Card>
               <CardContent className="p-5">
                 <h3 className="font-bold mb-4 flex items-center gap-2"><Send className="h-5 w-5 text-primary" /> Solicitar Orçamento</h3>
                 <form onSubmit={handleWhatsApp} className="space-y-3">

@@ -1177,8 +1177,8 @@ const empresasReais: Empresa[] = [
     fotos: [],
     descricao: 'Engenharia e construção a seco em Light Steel Frame em Curitiba. Projetos, planejamento e soluções residenciais e comerciais, com contato no Cajuru.',
     descricaoLonga: 'A Engeum Engenharia apresenta soluções em Light Steel Frame, construção a seco, projetos e planejamento construtivo para necessidades residenciais, comerciais e estruturas rurais. Seu endereço de contato fica no Cajuru, em Curitiba. Para avaliar uma construção no próprio terreno, ampliação ou novo espaço comercial, envie a localização, as medidas disponíveis, o uso pretendido e os projetos existentes. A empresa deve confirmar a viabilidade técnica, o escopo, a disponibilidade para o endereço e as condições da proposta antes da contratação. Este é um cadastro informativo no Serviços no Bairro; o orçamento e a execução são tratados diretamente com a Engeum.',
-    whatsapp: '5541996646761',
-    telefone: '(41) 99664-6761',
+    whatsapp: '',
+    telefone: '',
     email: 'contato@engeumengenharia.com.br',
     endereco: 'R. Osiris del Corso, 667 — Cajuru, Curitiba - PR, 82970-174',
     cep: '82970-174',
@@ -1195,9 +1195,9 @@ const empresasReais: Empresa[] = [
     faq: [
       { pergunta: 'Quais serviços a Engeum apresenta?', resposta: 'O site oficial apresenta construção em Light Steel Frame, projetos e planejamento construtivo, soluções residenciais e comerciais, estruturas rurais e outras soluções de engenharia. Consulte a equipe para definir o escopo adequado ao seu projeto.' },
       { pergunta: 'Como pedir orçamento para construir no meu terreno?', resposta: 'Envie a cidade, o bairro, medidas do terreno, área pretendida, finalidade da construção e documentos ou projetos disponíveis. A avaliação técnica e a proposta devem esclarecer etapas, responsabilidades, materiais e o que está incluído.' },
-      { pergunta: 'Onde fica a Engeum Engenharia?', resposta: 'O endereço informado é R. Osiris del Corso, 667, Cajuru, Curitiba - PR, CEP 82970-174. Combine o horário de visita diretamente pelo telefone (41) 99664-6761.' },
+      { pergunta: 'Onde fica a Engeum Engenharia?', resposta: 'O endereço informado é R. Osiris del Corso, 667, Cajuru, Curitiba - PR, CEP 82970-174. Combine o horário de visita pelos canais do site oficial.' },
       { pergunta: 'A Engeum atende meu bairro ou cidade?', resposta: 'Consulte diretamente a empresa informando o endereço e o tipo de projeto. O endereço de contato no Cajuru não significa que exista uma filial em cada localidade. Disponibilidade, deslocamento e condições são confirmados pela equipe.' },
-      { pergunta: 'Como falar com a empresa?', resposta: 'Use o WhatsApp ou telefone (41) 99664-6761, o e-mail contato@engeumengenharia.com.br ou acesse engeumengenharia.com.br. O Serviços no Bairro é um diretório e não executa a obra.' },
+      { pergunta: 'Como falar com a empresa?', resposta: 'Acesse engeumengenharia.com.br para conhecer os canais oficiais, ou escreva para contato@engeumengenharia.com.br. O Serviços no Bairro é um diretório e não executa a obra.' },
     ],
   },
   {
