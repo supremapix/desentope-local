@@ -27,9 +27,10 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
   const isEngeum = empresa?.slug === 'engeum-engenharia';
   const isRoofingListing = empresa?.slug === 'alpha-telhados-curitiba' || empresa?.slug === 'acquatec-calhas-telhados-curitiba';
   const isGrafica = empresa?.slug === 'grafica-no-tatuquara-curitiba-canecas' || empresa?.slug === 'impressos-e-grafica-no-tatuquara';
+  const isCwbGrafica = empresa?.slug === 'cwb-grafica-rapida-tatuquara-plotagens-impressos';
   const isCentroLondrina = empresa?.slug === 'centro-sagrado-londrina';
   const isBeautyStore = empresa?.tipoServico.includes('beleza') ?? false;
-  const isInformationalListing = isEngeum || isRoofingListing || isGrafica || isCentroLondrina || isBeautyStore;
+  const isInformationalListing = isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;
   const [formData, setFormData] = useState({ nome: '', telefone: '', problema: '', bairro: '', descricao: '', urgencia: 'normal' });
 
   const bairroSlug = empresa?.bairrosAtendidos[0] || 'centro';
@@ -251,6 +252,25 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 <img src={empresa.fotoCapa} alt="Fachada da Império da Beleza no Sítio Cercado, com letreiro escuro e logomarca dourada" width={1599} height={899} loading="lazy" decoding="async" className="h-auto w-full" />
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">Fachada da loja na Rua Tenente Arailton Vicente Alves, 32.</figcaption>
               </figure>
+            )}
+
+            {isCwbGrafica && empresa.fotos.length > 0 && (
+              <section aria-labelledby="cwb-galeria" className="rounded-xl border bg-card p-5">
+                <h2 id="cwb-galeria" className="mb-4 text-xl font-bold">Fotos de plotagens e impressos</h2>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {empresa.fotos.map((src, index) => {
+                    const legenda = index === 0 ? 'Plotagem de veículo de entrega no portfólio da CWB' : 'Cartões de visita e materiais impressos apresentados pela CWB';
+                    return (
+                      <figure key={src} className="overflow-hidden rounded-lg border">
+                        <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar foto: ${legenda}`}>
+                          <img src={src} alt={legenda} className="aspect-[4/3] w-full bg-muted object-contain" loading="lazy" decoding="async" />
+                        </a>
+                        <figcaption className="px-3 py-2 text-sm text-muted-foreground">{legenda}</figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              </section>
             )}
 
             {/* Vídeo institucional (MP4) */}
