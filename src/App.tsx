@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -49,6 +49,36 @@ const RouteFallback = () => (
     <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
   </div>
 );
+
+const communityPages = new Set([
+  "/", "/quem-somos", "/como-funciona", "/como-selecionamos-profissionais",
+  "/politica-editorial", "/contato", "/privacidade", "/termos",
+]);
+
+function CommunityFloating() {
+  const { pathname } = useLocation();
+  if (!communityPages.has(pathname.replace(/\/+$/, "") || "/")) return null;
+
+  return (
+    <a
+      href="https://profile.google/@canalsupremavideos"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Comunidade Suprema: mais de 50 mil seguidores nas redes (abre em nova aba)"
+      data-community-suprema
+      className="fixed bottom-[calc(4.75rem_+_env(safe-area-inset-bottom))] left-4 z-40 inline-flex min-h-12 max-w-[calc(100%_-_6rem)] items-center gap-2 rounded-2xl border border-orange-300 bg-orange-300 px-3 py-2 text-slate-950 shadow-lg hover:bg-orange-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5 shrink-0">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        <circle cx="9" cy="7" r="4"/>
+      </svg>
+      <span className="leading-tight">
+        <strong className="block text-sm">Comunidade Suprema</strong>
+        <small className="block text-xs">Mais de 50 mil seguidores nas redes</small>
+      </span>
+    </a>
+  );
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -115,6 +145,7 @@ const App = () => (
         <Footer />
         <WhatsAppFloating />
         <PortalShare />
+        <CommunityFloating />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
