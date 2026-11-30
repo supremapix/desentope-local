@@ -1474,6 +1474,57 @@ const empresasReais: Empresa[] = [
       }
     ]
   },
+  {
+    "slug": "cwb-grafica-rapida-tatuquara-plotagens-impressos",
+    "nome": "Gráfica Rápida no Tatuquara: Plotagens e Impressos | CWB",
+    "titleSeo": "Gráfica Rápida no Tatuquara: Plotagens e Impressos | CWB",
+    "slogan": "Impressão digital e plotagem de veículos com produção no Tatuquara",
+    "fotoCapa": "https://www.cwbcomunicacaovisual.com.br/assets/images/frota-entregas-plotagem.jpg",
+    "fotos": [
+      "https://www.cwbcomunicacaovisual.com.br/assets/images/frota-entregas-plotagem.jpg",
+      "https://cwbgrafica.servicosnobairro.com.br/images/servicos/impressos.jpg"
+    ],
+    "descricao": "Plotagem de carros e frotas, cartões, panfletos, cardápios, etiquetas e banners no Tatuquara, em Curitiba.",
+    "descricaoLonga": "A CWB Gráfica faz plotagem de carros, vans e frotas e produz impressos no Tatuquara, em Curitiba: cartões de visita, panfletos, cardápios, etiquetas, adesivos e banners. A produção é própria, na Rua Augusto Heyn, 135. Para cotar, envie as medidas, a quantidade e o prazo pelo WhatsApp (41) 99530-4757. Para plotagem, envie também as fotos do veículo.",
+    "whatsapp": "5541995304757",
+    "telefone": "(41) 99530-4757",
+    "email": "contato@cwbgrafica.com.br",
+    "endereco": "Rua Augusto Heyn, 135, Tatuquara, Curitiba - PR, CEP 81470-265",
+    "cep": "81470-265",
+    "site": "https://cwbgrafica.servicosnobairro.com.br/",
+    "youtubeVideoId": "qIBatkqQIAI",
+    "cidadeBase": "Curitiba",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": false,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "grafica"
+    ],
+    "servicosOferecidos": [],
+    "bairrosAtendidos": [
+      "tatuquara"
+    ],
+    "cidadesAtendidas": [
+      "curitiba"
+    ],
+    "formasPagamento": [],
+    "horarios": [],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Onde fica a CWB Gráfica no Tatuquara?",
+        "resposta": "A loja e a produção ficam na Rua Augusto Heyn, 135, Tatuquara, Curitiba - PR, CEP 81470-265."
+      },
+      {
+        "pergunta": "O que enviar para pedir orçamento?",
+        "resposta": "Para impressos, informe tamanho, quantidade e acabamento. Para plotagem, envie fotos e modelo do veículo. Preço e prazo são confirmados pela equipe."
+      }
+    ]
+  },
 ];
 
 // Inject real companies into cache/search
