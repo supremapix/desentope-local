@@ -336,7 +336,7 @@ export function buildLocalBusinessSchema(empresa: {
     image: businessImage,
     ...(empresa.logo && { logo: empresa.logo.startsWith('http') ? empresa.logo : `${SITE_URL}${empresa.logo}` }),
     url: `${SITE_URL}/empresa/${empresa.slug}`,
-    telephone: empresa.telefone,
+    ...(empresa.telefone ? { telephone: empresa.telefone } : {}),
     ...(empresa.email && { email: empresa.email }),
     ...(empresa.cnpj && { taxID: empresa.cnpj }),
     ...(empresa.site && { mainEntityOfPage: empresa.site }),

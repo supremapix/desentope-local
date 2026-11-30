@@ -115,12 +115,14 @@ export function CompanyCard({ empresa }: CompanyCardProps) {
               >
                 Ver perfil completo
               </Link>
+              {empresa.telefone && (
               <a
                 href={`tel:${empresa.telefone.replace(/\D/g, '')}`}
                 className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-md border border-border text-foreground text-xs font-medium hover:bg-muted transition-colors"
               >
                 <Phone className="h-3.5 w-3.5 text-muted-foreground" /> Ligar
               </a>
+                )}
               {empresa.email && (
                 <a
                   href={`mailto:${empresa.email}`}

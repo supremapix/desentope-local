@@ -11,6 +11,7 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({ whatsapp, mensagem, size = 'md', className = '', label }: WhatsAppButtonProps) {
+  if (!whatsapp) return null;
   const url = `https://wa.me/${whatsapp}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ''}`;
 
   const sizeClasses = {
