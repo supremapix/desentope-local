@@ -14,6 +14,10 @@ const categorias: Record<Empresa['tipoServico'][number], string> = {
   construcao: 'Construção, toldos e coberturas',
   madeireira: 'Madeireira',
   beleza: 'Beleza e cosméticos',
+  religiao: 'Orientação espiritual',
+  grafica: 'Gráfica e personalizados',
+  eventos: 'Salões e espaços para festas',
+  consorcios: 'Consórcios',
   'assistencia-tecnica': 'Assistência técnica',
   'cozinhas-industriais': 'Cozinhas industriais',
 };
@@ -88,6 +92,7 @@ export function CompanyCard({ empresa }: CompanyCardProps) {
                 <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/80" />
                 <span className="truncate">
                   {empresa.bairrosAtendidos.slice(0, 3).map(b => b.replace(/-/g, ' ')).map(b => b.charAt(0).toUpperCase() + b.slice(1)).join(', ')}
+                  {empresa.bairrosAtendidos.length === 0 && empresa.cidadeBase}
                   {empresa.bairrosAtendidos.length > 3 && ` + ${empresa.bairrosAtendidos.length - 3} bairros`}
                 </span>
               </div>

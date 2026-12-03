@@ -265,8 +265,10 @@ export function getEmpresasDestaque(limite = 6): Empresa[] {
   const verificadas = empresasRotacionadas.filter(e => e.verificada && !e.destaque);
   
   const studio = empresasReais.find(e => e.slug === 'imperio-da-beleza-sitio-cercado');
-  const demais = [...destaque, ...verificadas].filter(e => e.slug !== studio?.slug);
-  return (studio ? [studio, ...demais] : demais).slice(0, limite);
+  const novosDestaques = ['salao-de-festas-em-colombo', 'consorcio-curitiba-paulo-cesar']
+    .flatMap(slug => empresasReais.filter(e => e.slug === slug));
+  const demais = [...destaque, ...verificadas].filter(e => e.slug !== studio?.slug && !novosDestaques.some(novo => novo.slug === e.slug));
+  return [...novosDestaques, ...(studio ? [studio] : []), ...demais].slice(0, limite);
 }
 
 export function getUltimasEmpresasCadastradas(limite = 6): Empresa[] {
@@ -1522,6 +1524,132 @@ const empresasReais: Empresa[] = [
       {
         "pergunta": "O que enviar para pedir orçamento?",
         "resposta": "Para impressos, informe tamanho, quantidade e acabamento. Para plotagem, envie fotos e modelo do veículo. Preço e prazo são confirmados pela equipe."
+      }
+    ]
+  },
+  {
+    "slug": "salao-de-festas-em-colombo",
+    "nome": "Salão de festas em Colombo | Colombo Festas e Eventos",
+    "titleSeo": "Salão de festas em Colombo | Colombo Festas e Eventos",
+    "slogan": "Locação para festas infantis, aniversários e confraternizações no Centro",
+    "logo": "https://colombofestas.site1.digital/assets/logo-completa.svg",
+    "fotoCapa": "https://colombofestas.site1.digital/assets/salao.webp",
+    "fotos": [
+      "https://colombofestas.site1.digital/assets/salao.webp",
+      "https://colombofestas.site1.digital/assets/playground.webp"
+    ],
+    "descricao": "Salão de festas em Colombo, no Centro, com playground interno e externo, salão para até 100 pessoas sentadas e estacionamento no local.",
+    "descricaoLonga": "Procurando um salão de festas em Colombo, PR? O espaço fica no Centro e recebe aniversários infantis, festas em família e confraternizações. O salão principal acomoda até 100 pessoas sentadas. Há playground interno e externo, área de jogos, cozinha de apoio e estacionamento. Alimentação e decoração são combinadas separadamente. Informe a data, o tipo de festa e a estimativa de convidados para consultar disponibilidade e condições.",
+    "whatsapp": "5541999339996",
+    "telefone": "(41) 99933-9996",
+    "endereco": "Rua Venâncio Trevisan, 482B, Centro, Colombo–PR",
+    "cep": "83414-020",
+    "email": "colombofestaseeventos@gmail.com",
+    "redesSociais": {
+      "instagram": "https://www.instagram.com/colombo.festas.e.eventos/"
+    },
+    "site": "https://colombofestas.site1.digital/",
+    "youtubeVideoId": "8r_uFeE6CTk",
+    "cidadeBase": "Colombo",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": true,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "eventos"
+    ],
+    "servicosOferecidos": [
+      "locacao-salao-festas"
+    ],
+    "bairrosAtendidos": [],
+    "cidadesAtendidas": [
+      "colombo"
+    ],
+    "formasPagamento": [],
+    "horarios": [
+      {
+        "dia": "Segunda a sexta",
+        "abertura": "09:00",
+        "fechamento": "17:00"
+      },
+      {
+        "dia": "Sábado",
+        "abertura": "09:00",
+        "fechamento": "12:00"
+      }
+    ],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Onde fica o salão de festas em Colombo?",
+        "resposta": "Na Rua Venâncio Trevisan, 482B, no Centro de Colombo, Paraná. O espaço tem estacionamento no local."
+      },
+      {
+        "pergunta": "Quantas pessoas o salão recebe?",
+        "resposta": "O salão principal acomoda até 100 pessoas sentadas. Fale com a equipe para definir a disposição do espaço conforme o tamanho da festa."
+      },
+      {
+        "pergunta": "A locação inclui decoração e alimentação?",
+        "resposta": "Decoração e alimentação são combinadas separadamente. Consulte a equipe para saber o que está incluído na locação."
+      },
+      {
+        "pergunta": "Como consultar uma data para aniversário ou confraternização?",
+        "resposta": "Informe a data desejada, o tipo de evento e o número estimado de convidados pelo WhatsApp (41) 99933-9996. A equipe confirma disponibilidade e condições antes da reserva."
+      }
+    ]
+  },
+  {
+    "slug": "consorcio-curitiba-paulo-cesar",
+    "nome": "Consórcio em Curitiba | Paulo César",
+    "titleSeo": "Consórcio em Curitiba | Paulo César",
+    "slogan": "Orientação sobre cotas de imóveis, veículos e cartas contempladas",
+    "logo": "https://consorciocuritiba.site1.digital/app-192.png",
+    "fotoCapa": "https://consorciocuritiba.site1.digital/carro-esportivo-640.webp",
+    "fotos": [
+      "https://consorciocuritiba.site1.digital/carro-esportivo-640.webp",
+      "https://consorciocuritiba.site1.digital/img-campanha/imovel.webp"
+    ],
+    "descricao": "Consórcio em Curitiba para imóveis e veículos. Tire dúvidas sobre cotas, lances e cartas contempladas com Paulo César.",
+    "descricaoLonga": "O site Consórcio Curitiba reúne orientações sobre consórcio para imóveis e veículos, além de um guia sobre cartas contempladas. Paulo César Vechieti atende dúvidas por WhatsApp e encaminha consultas conforme o bem e o orçamento. Peça informações sobre prazo, taxa de administração, reajustes, regras de lance e custo total antes de comparar propostas. Disponibilidade e condições devem ser confirmadas; não há garantia de data de contemplação.",
+    "whatsapp": "5541984076240",
+    "telefone": "(41) 98407-6240",
+    "site": "https://consorciocuritiba.site1.digital/",
+    "cidadeBase": "Curitiba",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": true,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "consorcios"
+    ],
+    "servicosOferecidos": [
+      "consultoria-consorcio"
+    ],
+    "bairrosAtendidos": [],
+    "cidadesAtendidas": [
+      "curitiba"
+    ],
+    "formasPagamento": [],
+    "horarios": [],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "O que informar para pedir uma simulação de consórcio em Curitiba?",
+        "resposta": "Informe o tipo de bem, a faixa de crédito desejada e quanto cabe no orçamento mensal. Confirme taxa de administração, prazo, reajustes e custo total na proposta."
+      },
+      {
+        "pergunta": "É possível garantir a data de contemplação?",
+        "resposta": "Não. A contemplação por sorteio ou lance depende das regras e condições do grupo. Desconfie de promessa de data garantida sem respaldo no contrato."
+      },
+      {
+        "pergunta": "O que conferir antes de negociar uma carta contemplada?",
+        "resposta": "Confirme a contemplação e o saldo da cota diretamente com a administradora. A transferência depende da aprovação e das regras dela."
       }
     ]
   },
