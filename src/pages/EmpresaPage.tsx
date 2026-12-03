@@ -30,7 +30,10 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
   const isCwbGrafica = empresa?.slug === 'cwb-grafica-rapida-tatuquara-plotagens-impressos';
   const isCentroLondrina = empresa?.slug === 'centro-sagrado-londrina';
   const isBeautyStore = empresa?.tipoServico.includes('beleza') ?? false;
-  const isInformationalListing = isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;
+  const isFestas = empresa?.slug === 'salao-de-festas-em-colombo';
+  const isConsorcio = empresa?.slug === 'consorcio-curitiba-paulo-cesar';
+  const isNewProfile = isFestas || isConsorcio;
+  const isInformationalListing = isNewProfile || isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;
   const [formData, setFormData] = useState({ nome: '', telefone: '', problema: '', bairro: '', descricao: '', urgencia: 'normal' });
 
   const bairroSlug = empresa?.bairrosAtendidos[0] || 'centro';
@@ -55,6 +58,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
     title: empresa ? (empresa.titleSeo || `${empresa.nome} — ${cidadeBase}/${estadoBase}`).slice(0, 95) : 'Empresa não encontrada',
     description: isInformationalListing ? empresa!.descricao : empresa ? `${empresa.descricao} Atendimento ${empresa.atende24h ? '24h' : 'rápido'} em ${cidadeBase}/${estadoBase}. Nota ${empresa.notaMedia}/5 com ${empresa.totalAvaliacoes} avaliações. Orçamento grátis via WhatsApp.` : '',
     canonical: empresa ? `/empresa/${empresa.slug}` : undefined,
+    ogImage: isNewProfile ? empresa?.fotoCapa : undefined,
     type: empresa ? 'business.business' : 'website',
     geoPosition: coords,
     // Inovata não tem coordenadas próprias: não publique o fallback de Curitiba.
@@ -211,6 +215,10 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                           ? 'Tarô, Búzios e orientação espiritual'
                           : t === 'beleza'
                           ? 'Beleza e cosméticos'
+                          : t === 'eventos'
+                          ? 'Salão de festas'
+                          : t === 'consorcios'
+                          ? 'Consórcios'
                           : t === 'grafica'
                           ? 'Gráfica e personalizados'
                           : t === 'madeireira' || t === 'construcao'
@@ -239,6 +247,9 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                   <Phone className="h-5 w-5" /> {empresa.atendeEmergencia ? <><AlertTriangle className="h-4 w-4" /> LIGAR EMERGÊNCIA</> : "LIGAR PARA A EMPRESA"}
                 </a>
                 )}
+                {isNewProfile && empresa.site && (
+                  <a href={empresa.site} className="inline-flex items-center gap-2 min-h-12 px-5 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">{isFestas ? 'Ver o salão e consultar data' : 'Visitar o site do Paulo César'}</a>
+                )}
                 {isEngeum && empresa.site && (
                   <a href={empresa.site} className="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">SITE OFICIAL DA ENGEUM</a>
                 )}
@@ -260,6 +271,18 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 <img src={empresa.fotoCapa} alt="Fachada da Império da Beleza no Sítio Cercado, com letreiro escuro e logomarca dourada" width={1599} height={899} loading="lazy" decoding="async" className="h-auto w-full" />
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">Fachada da loja na Rua Tenente Arailton Vicente Alves, 32.</figcaption>
               </figure>
+            )}
+
+            {isNewProfile && empresa.fotos.length > 0 && (
+              <section aria-labelledby="fotos-do-perfil" className="rounded-xl border bg-card p-5">
+                <h2 id="fotos-do-perfil" className="mb-4 text-xl font-bold">{isFestas ? 'Conheça o espaço' : 'Imóveis e veículos'}</h2>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {empresa.fotos.map((src, index) => {
+                    const legenda = (isFestas ? ['Salão principal da Colombo Festas', 'Playground interno do espaço'] : ['Veículo ilustrativo', 'Imóvel ilustrativo'])[index];
+                    return <figure key={src} className="rounded-lg border overflow-hidden"><img src={src} alt={legenda} className="aspect-[4/3] w-full object-contain bg-muted" loading="lazy" decoding="async" /><figcaption className="px-3 py-2 text-sm">{legenda}</figcaption></figure>;
+                  })}
+                </div>
+              </section>
             )}
 
             {isCwbGrafica && empresa.fotos.length > 0 && (
@@ -660,7 +683,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
             </Card>
 
             {/* Contact Form */}
-            {!isBeautyStore && empresa.whatsapp && <Card>
+            {!isNewProfile && !isBeautyStore && empresa.whatsapp && <Card>
               <CardContent className="p-5">
                 <h3 className="font-bold mb-4 flex items-center gap-2"><Send className="h-5 w-5 text-primary" /> Solicitar Orçamento</h3>
                 <form onSubmit={handleWhatsApp} className="space-y-3">

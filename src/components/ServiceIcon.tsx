@@ -5,10 +5,11 @@ import {
   Shield, DollarSign, Scale, Leaf, Cpu, HelpCircle, MapPin, ClipboardList,
   Shirt, Wind, Sparkles, WashingMachine, BedDouble, Sofa, Briefcase, Scissors,
   Snowflake, Refrigerator, ThermometerSnowflake, AirVent, Wine, Warehouse, Boxes,
-  Layers, Repeat, Sun, Hammer, SlidersHorizontal, RefreshCw, LayoutGrid
+  Layers, Repeat, Sun, Hammer, SlidersHorizontal, RefreshCw, LayoutGrid, PartyPopper
 } from 'lucide-react';
 
 const iconMap: Record<string, LucideIcon> = {
+  'party-popper': PartyPopper,
   layers: Layers,
   repeat: Repeat,
   'refresh-cw': RefreshCw,

@@ -69,6 +69,8 @@ export const servicos: Servico[] = [
   { slug: 'sombreiros-areas-externas', nome: 'Sombreiros para Áreas Externas', icone: 'sun', categoria: 'construcao', descricao: 'Sombreiros e telas de sombreamento para estacionamentos e garagens.', precoMedio: 'Sob consulta' },
   { slug: 'venda-de-lonas-curitiba', nome: 'Venda de Lonas', icone: 'package', categoria: 'construcao', descricao: 'Comercialização de lonas resistentes por metro ou rolo.', precoMedio: 'Sob consulta' },
   { slug: 'coberturas-sob-medida-curitiba', nome: 'Fabricação de Coberturas Sob Medida', icone: 'hammer', categoria: 'construcao', descricao: 'Projetos completos e personalizados de coberturas para residências e empresas.', precoMedio: 'Sob consulta' },
+  { slug: 'locacao-salao-festas', nome: 'Salão de Festas', icone: 'party-popper', categoria: 'eventos', descricao: 'Encontre espaço para aniversários e confraternizações. Compare capacidade, estrutura, horários e o que está incluído na locação.', precoMedio: 'Sob consulta' },
+  { slug: 'consultoria-consorcio', nome: 'Orientação sobre Consórcio', icone: 'clipboard-list', categoria: 'consorcios', descricao: 'Encontre orientação sobre consórcio de veículos, imóveis e cartas contempladas. Verifique a administradora e confirme as condições antes de contratar.' },
   // Religião e Espiritualidade
   { slug: 'consultas-espirituais', nome: 'Consultas Espirituais', icone: 'sparkles', categoria: 'religiao', descricao: 'Consultas espirituais com cartas, búzios e orientações para diversos aspectos da vida.', precoMedio: 'Sob consulta' },
   { slug: 'cartas-e-buzios', nome: 'Cartas e Búzios', icone: 'layout-grid', categoria: 'religiao', descricao: 'Leitura de cartas e búzios para revelações e orientações espirituais.', precoMedio: 'Sob consulta' },

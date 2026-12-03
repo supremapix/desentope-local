@@ -17,7 +17,7 @@ export interface Servico {
   slug: string;
   nome: string;
   icone: string;
-  categoria: 'desentupimento' | 'encanamento' | 'motofrete' | 'lavanderia' | 'refrigeracao' | 'construcao';
+  categoria: 'desentupimento' | 'encanamento' | 'motofrete' | 'lavanderia' | 'refrigeracao' | 'construcao' | 'eventos' | 'consorcios';
   descricao: string;
   descricaoLonga?: string;
   precoMedio?: string;
@@ -68,7 +68,7 @@ export interface Empresa {
   destaque: boolean;
   atende24h: boolean;
   atendeEmergencia: boolean;
-  tipoServico: ('desentupimento' | 'encanamento' | 'motofrete' | 'lavanderia' | 'refrigeracao' | 'construcao' | 'madeireira' | 'assistencia-tecnica' | 'cozinhas-industriais' | 'grafica' | 'religiao' | 'beleza')[];
+  tipoServico: ('desentupimento' | 'encanamento' | 'motofrete' | 'lavanderia' | 'refrigeracao' | 'construcao' | 'madeireira' | 'assistencia-tecnica' | 'cozinhas-industriais' | 'grafica' | 'religiao' | 'beleza' | 'eventos' | 'consorcios')[];
   servicosOferecidos: string[];
   bairrosAtendidos: string[];
   cidadesAtendidas: string[];
