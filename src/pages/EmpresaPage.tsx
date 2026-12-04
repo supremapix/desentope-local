@@ -30,7 +30,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
   const isCwbGrafica = empresa?.slug === 'cwb-grafica-rapida-tatuquara-plotagens-impressos';
   const isCentroLondrina = empresa?.slug === 'centro-sagrado-londrina';
   const isBeautyStore = empresa?.tipoServico.includes('beleza') ?? false;
-  const isFestas = empresa?.slug === 'salao-de-festas-em-colombo';
+  const isFestas = empresa?.slug === 'salao-de-festas-em-colombo' || empresa?.slug === 'salao-de-festas-em-colombo-colombo-festas';
   const isConsorcio = empresa?.slug === 'consorcio-curitiba-paulo-cesar';
   const isNewProfile = isFestas || isConsorcio;
   const isInformationalListing = isNewProfile || isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;

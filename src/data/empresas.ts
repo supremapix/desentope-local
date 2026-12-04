@@ -265,7 +265,7 @@ export function getEmpresasDestaque(limite = 6): Empresa[] {
   const verificadas = empresasRotacionadas.filter(e => e.verificada && !e.destaque);
   
   const studio = empresasReais.find(e => e.slug === 'imperio-da-beleza-sitio-cercado');
-  const novosDestaques = ['salao-de-festas-em-colombo', 'consorcio-curitiba-paulo-cesar']
+  const novosDestaques = ['salao-de-festas-em-colombo', 'salao-de-festas-em-colombo-colombo-festas', 'consorcio-curitiba-paulo-cesar']
     .flatMap(slug => empresasReais.filter(e => e.slug === slug));
   const demais = [...destaque, ...verificadas].filter(e => e.slug !== studio?.slug && !novosDestaques.some(novo => novo.slug === e.slug));
   return [...novosDestaques, ...(studio ? [studio] : []), ...demais].slice(0, limite);
@@ -1524,6 +1524,72 @@ const empresasReais: Empresa[] = [
       {
         "pergunta": "O que enviar para pedir orçamento?",
         "resposta": "Para impressos, informe tamanho, quantidade e acabamento. Para plotagem, envie fotos e modelo do veículo. Preço e prazo são confirmados pela equipe."
+      }
+    ]
+  },
+  {
+    "slug": "salao-de-festas-em-colombo-colombo-festas",
+    "nome": "Salão de festas em Colombo | Locação no Centro",
+    "titleSeo": "Salão de festas em Colombo: locação no Centro",
+    "slogan": "Salão para aniversários, festas em família e confraternizações",
+    "logo": "https://www.colombofestaseeventos.shop/assets/logo-completa.svg",
+    "fotoCapa": "https://www.colombofestaseeventos.shop/assets/salao.webp",
+    "fotos": [
+      "https://www.colombofestaseeventos.shop/assets/salao.webp",
+      "https://www.colombofestaseeventos.shop/assets/playground.webp"
+    ],
+    "descricao": "Salão de festas em Colombo, no Centro, para até 100 pessoas sentadas, com estacionamento e consulta de disponibilidade pelo WhatsApp.",
+    "descricaoLonga": "A Colombo Festas e Eventos aluga um espaço na Rua Venâncio Trevisan, 482B, para aniversários, reuniões de família e confraternizações. O local reúne salão principal, cozinha de apoio, área de jogos e playground. Ao pedir orçamento, informe a data, o tipo de evento e o total estimado de convidados. Combine alimentação, decoração e horários de montagem diretamente com a equipe.",
+    "whatsapp": "5541999339996",
+    "telefone": "(41) 99933-9996",
+    "endereco": "Rua Venâncio Trevisan, 482B, Centro, Colombo–PR",
+    "cep": "83414-020",
+    "email": "colombofestaseeventos@gmail.com",
+    "redesSociais": {
+      "instagram": "https://www.instagram.com/colombo.festas.e.eventos/"
+    },
+    "site": "https://www.colombofestaseeventos.shop/",
+    "youtubeVideoId": "8r_uFeE6CTk",
+    "cidadeBase": "Colombo",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": true,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "eventos"
+    ],
+    "servicosOferecidos": [
+      "locacao-salao-festas"
+    ],
+    "bairrosAtendidos": [],
+    "cidadesAtendidas": [
+      "colombo"
+    ],
+    "formasPagamento": [],
+    "horarios": [
+      {
+        "dia": "Segunda a sexta",
+        "abertura": "09:00",
+        "fechamento": "17:00"
+      },
+      {
+        "dia": "Sábado",
+        "abertura": "09:00",
+        "fechamento": "12:00"
+      }
+    ],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Como funciona a locação do salão de festas em Colombo?",
+        "resposta": "A equipe consulta a data com base no tipo de festa e no número de convidados. Peça a proposta e confirme por escrito o que está incluído antes de reservar."
+      },
+      {
+        "pergunta": "Há estacionamento e cozinha de apoio?",
+        "resposta": "Sim, o espaço tem estacionamento e cozinha de apoio. Consulte a equipe para saber como usar a estrutura no seu evento."
       }
     ]
   },
