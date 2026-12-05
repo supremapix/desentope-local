@@ -35,7 +35,16 @@ const ServicoPage = () => {
       const chave = normalizarCidade(cidade);
       return [chave, nomesCidades.get(chave) || cidade.trim()] as const;
     })).values()];
-  const localTitulo = regioes.length > 0 && regioes.length <= 3 ? ` em ${regioes.join(', ')}` : '';
+  // Quando há muitas localidades, o título usa Curitiba + região (Curitiba
+  // está entre as cidades declaradas nos cadastros).
+  const localTitulo =
+    regioes.length === 0
+      ? ''
+      : regioes.length <= 3
+        ? ` em ${regioes.join(', ')}`
+        : regioes.includes('Curitiba')
+          ? ' em Curitiba e região'
+          : '';
   const resumoCadastros = empresas.length === 0
     ? 'Nenhuma empresa cadastrada para este serviço.'
     : `${empresas.length} ${empresas.length === 1 ? 'empresa cadastrada' : 'empresas cadastradas'} para este serviço.`;

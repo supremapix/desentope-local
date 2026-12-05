@@ -42,16 +42,26 @@ const perguntasHome = [
     resposta:
       'Não há cobrança para quem procura um serviço. A busca e o contato com as empresas são gratuitos. Empresas que desejam divulgar seus serviços podem se cadastrar na página "Cadastrar minha empresa".',
   },
+  {
+    pergunta: 'O Serviços no Bairro atende quais cidades?',
+    resposta:
+      'A cobertura concentra-se em Curitiba (75 bairros, 9 regionais) e nas 29 cidades da Região Metropolitana, além de São Paulo capital, Grande São Paulo e Osasco, e de 23 cidades do litoral norte e Vale do Itajaí em Santa Catarina. Novas cidades entram no ar conforme empresas reais são cadastradas.',
+  },
+  {
+    pergunta: 'Como minha empresa aparece no Serviços no Bairro?',
+    resposta:
+      'Empresas que desejam divulgar seus serviços podem se cadastrar na página "Cadastrar minha empresa". Nossa equipe confere os dados informados no cadastro — nome, contato, endereço e existência da empresa — antes de publicar o perfil.',
+  },
 ];
 
 const Index = () => {
   const empresasDestaque = getEmpresasDestaque();
 
   useSEO({
-    title: 'Serviços no Bairro | Empresas e Profissionais Perto de Você',
+    title: 'Serviços no Bairro em Curitiba | Empresas e Profissionais Perto de Você',
     description: 'Encontre empresas e profissionais de serviços por categoria, cidade e bairro. Diretório com perfis, áreas atendidas e contato direto por WhatsApp — Curitiba, RMC, São Paulo, Osasco e litoral de SC.',
     canonical: '/',
-    jsonLd: [buildFAQSchema(perguntasHome)],
+    jsonLd: [buildWebsiteSchema(), buildOrganizationSchema(), buildFAQSchema(perguntasHome)],
   });
 
   return (
@@ -65,10 +75,10 @@ const Index = () => {
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-[1.15] tracking-tight text-foreground max-w-3xl mx-auto">
-            Encontre Empresas e Profissionais de Serviços Perto de Você
+            Encontre Empresas e Profissionais de Serviços Perto de Você em Curitiba
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-            Catálogo regional organizado por especialidade, cidade e bairro.
+            Catálogo regional organizado por especialidade, cidade e bairro — com foco em Curitiba e na Região Metropolitana.
             Consulte perfis com dados conferidos, áreas de atendimento e fale direto com o prestador pelo WhatsApp.
           </p>
 

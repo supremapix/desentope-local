@@ -14,7 +14,18 @@ export interface SitemapEntry {
   path: string;
   changefreq?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority?: string;
+  lastmod?: string;
 }
+
+/**
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05).
+ * O gerador emite <lastmod> só para os caminhos listados aqui.
+ */
+export const sitemapLastmod: Record<string, string> = {
+  '/': '2026-12-05',
+  '/servicos/desentupimento-vaso-sanitario': '2026-12-05',
+  '/servicos/camera-inspecao-esgoto': '2026-12-05',
+};
 
 /**
  * Páginas estáticas indexáveis (exclui /busca, aliases e redirects).

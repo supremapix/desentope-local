@@ -2,14 +2,14 @@ import { Servico } from '@/types';
 
 export const servicos: Servico[] = [
   // Desentupimento
-  { slug: 'desentupimento-vaso-sanitario', nome: 'Desentupimento de Vaso Sanitário', icone: 'bath', categoria: 'desentupimento', descricao: 'Desentupimento profissional de vasos sanitários com equipamentos modernos.', precoMedio: 'R$ 150 - R$ 350' },
+  { slug: 'desentupimento-vaso-sanitario', nome: 'Desentupimento de Vaso Sanitário', icone: 'bath', categoria: 'desentupimento', descricao: 'Desentupimento profissional de vasos sanitários com equipamentos modernos, em Curitiba e na Região Metropolitana. Consulte as empresas cadastradas, compare áreas atendidas e fale direto com a empresa pelo WhatsApp.', precoMedio: 'R$ 150 - R$ 350' },
   { slug: 'desentupimento-pia-cozinha', nome: 'Desentupimento de Pia de Cozinha', icone: 'utensils', categoria: 'desentupimento', descricao: 'Desentupimento de pias de cozinha, sifão e ramal.', precoMedio: 'R$ 120 - R$ 280' },
   { slug: 'desentupimento-pia-banheiro', nome: 'Desentupimento de Pia de Banheiro', icone: 'shower-head', categoria: 'desentupimento', descricao: 'Desentupimento de pias de banheiro e lavatórios.', precoMedio: 'R$ 100 - R$ 250' },
   { slug: 'desentupimento-esgoto-residencial', nome: 'Desentupimento de Esgoto Residencial', icone: 'home', categoria: 'desentupimento', descricao: 'Desentupimento de rede de esgoto residencial completa.', precoMedio: 'R$ 200 - R$ 600' },
   { slug: 'desentupimento-esgoto-comercial', nome: 'Desentupimento de Esgoto Comercial', icone: 'building-2', categoria: 'desentupimento', descricao: 'Desentupimento de esgoto para comércios e empresas.', precoMedio: 'R$ 350 - R$ 1.200' },
   { slug: 'desentupimento-caixa-gordura', nome: 'Desentupimento de Caixa de Gordura', icone: 'utensils', categoria: 'desentupimento', descricao: 'Limpeza e desentupimento de caixa de gordura.', precoMedio: 'R$ 150 - R$ 400' },
   { slug: 'hidrojateamento', nome: 'Hidrojateamento', icone: 'waves', categoria: 'desentupimento', descricao: 'Limpeza de tubulações com jato de água de alta pressão.', precoMedio: 'R$ 300 - R$ 800' },
-  { slug: 'camera-inspecao-esgoto', nome: 'Câmera de Inspeção de Esgoto', icone: 'camera', categoria: 'desentupimento', descricao: 'Inspeção por câmera para diagnóstico preciso de tubulações.', precoMedio: 'R$ 200 - R$ 500' },
+  { slug: 'camera-inspecao-esgoto', nome: 'Câmera de Inspeção de Esgoto', icone: 'camera', categoria: 'desentupimento', descricao: 'Inspeção por câmera para diagnóstico preciso de tubulações, em Curitiba e na Região Metropolitana. Consulte as empresas cadastradas e fale direto com a empresa pelo WhatsApp.', precoMedio: 'R$ 200 - R$ 500' },
   { slug: 'limpa-fossa', nome: 'Limpa Fossa', icone: 'truck', categoria: 'desentupimento', descricao: 'Serviço de limpeza e sucção de fossas sépticas.', precoMedio: 'R$ 250 - R$ 700' },
   { slug: 'desentupimento-ralo', nome: 'Desentupimento de Ralo', icone: 'circle-dot', categoria: 'desentupimento', descricao: 'Desentupimento de ralos de banheiro, área de serviço e garagem.', precoMedio: 'R$ 100 - R$ 250' },
   { slug: 'desentupimento-industrial', nome: 'Desentupimento Industrial', icone: 'factory', categoria: 'desentupimento', descricao: 'Desentupimento de redes industriais de grande porte.', precoMedio: 'Sob consulta' },

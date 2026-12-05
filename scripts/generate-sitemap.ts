@@ -8,7 +8,7 @@
 
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { BASE_URL, sitemapGrupos, SitemapEntry } from '../src/data/routes-indexaveis';
+import { BASE_URL, sitemapGrupos, sitemapLastmod, SitemapEntry } from '../src/data/routes-indexaveis';
 
 function generateSitemap(list: SitemapEntry[]) {
   const urls = list.map((e) =>
@@ -17,6 +17,7 @@ function generateSitemap(list: SitemapEntry[]) {
       `    <loc>${BASE_URL}${e.path}</loc>`,
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${e.priority}</priority>` : null,
+      sitemapLastmod[e.path] ? `    <lastmod>${sitemapLastmod[e.path]}</lastmod>` : null,
       '  </url>',
     ]
       .filter(Boolean)
