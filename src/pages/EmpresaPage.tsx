@@ -109,7 +109,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
     e.preventDefault();
     if (!empresa.whatsapp) return;
     const msg = `Olá! Vi o cadastro da ${empresa.nome} no Serviços no Bairro.\n\nPreciso de: ${formData.problema || (isEngeum ? 'projeto de engenharia e construção a seco' : isRoofingListing ? 'serviço de calhas, telhado ou cobertura' : 'serviço de desentupimento/encanamento')}\nBairro: ${formData.bairro}\nMeu nome: ${formData.nome}\n${formData.descricao ? `Descrição: ${formData.descricao}` : ''}\nUrgência: ${formData.urgencia}\n[via formulário perfil - servicosnobairro.com.br]`;
-    window.open(`https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." + '\n\n' + msg.split('\n\n')[1].split('\n[via ')[0] : msg)}`, '_blank');
   };
 
   const servicosComDetalhes = empresa.servicosOferecidos.map(slug => servicos.find(s => s.slug === slug)).filter(Boolean);
@@ -158,7 +158,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 <div className="mt-6 grid gap-2 border-t border-slate-700 pt-5 sm:flex sm:flex-wrap">
                   <WhatsAppButton
                     whatsapp={empresa.whatsapp}
-                    mensagem={isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
+                    mensagem={isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
                     size="lg"
                     className="justify-center focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                     label="Solicitar orçamento"
@@ -234,7 +234,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 {empresa.whatsapp && (
                 <WhatsAppButton
                   whatsapp={empresa.whatsapp}
-                  mensagem={isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
+                  mensagem={isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
                   size="lg"
                   label="CHAMAR NO WHATSAPP"
                 />
