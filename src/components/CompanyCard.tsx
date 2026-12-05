@@ -111,7 +111,7 @@ export function CompanyCard({ empresa }: CompanyCardProps) {
             <div className="mt-4 pt-3 border-t border-border/60 flex flex-wrap items-center gap-2">
               <WhatsAppButton
                 whatsapp={empresa.whatsapp}
-                mensagem={`Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via ${whatsappSource}]`}
+                mensagem={empresa.slug === 'engeum-engenharia' ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via ${whatsappSource}]`}
                 size="sm"
               />
               <Link

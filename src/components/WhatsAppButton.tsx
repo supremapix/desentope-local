@@ -48,7 +48,7 @@ export function WhatsAppFloating() {
   if (isProfile && (!empresa || !number || !/^55\d{10,11}$/.test(number))) return null;
 
   const message = empresa?.slug === 'engeum-engenharia'
-    ? 'Olá! Vi o perfil da Engeum Engenharia no Serviços no Bairro e gostaria de conversar sobre meu projeto.'
+    ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento."
     : empresa ? `Olá! Vi o anúncio de ${empresa.nome} no Serviços no Bairro e gostaria de mais informações.` : '';
   const href = empresa
     ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
