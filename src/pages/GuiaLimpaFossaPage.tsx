@@ -12,7 +12,7 @@ const faqItems = [
   {
     pergunta: 'Quanto custa um limpa fossa em Curitiba?',
     resposta:
-      'A faixa praticada na região é de R$ 350 a R$ 900 por caminhão limpa fossa (até 6.000 litros), variando conforme volume, distância e dificuldade de acesso. Peça sempre orçamento antes do serviço.',
+      'A faixa praticada na região é de R$ 350 a R$ 600 por caminhão limpa fossa até 6.000 litros, e de R$ 600 a R$ 900 para caminhões de 8.000 a 12.000 litros, variando conforme volume, distância e dificuldade de acesso. Peça sempre orçamento antes do serviço.',
   },
   {
     pergunta: 'Quais são os sinais de que a fossa está cheia?',
@@ -40,7 +40,7 @@ const sinais = [
 
 const GuiaLimpaFossaPage = () => {
   useSEO({
-    title: 'Limpa Fossa: Guia Completo de Quando e Como Limpar',
+    title: 'Limpa Fossa em Curitiba: Guia Completo de Quando e Como Limpar',
     description:
       'Guia de limpa fossa em Curitiba: sinais de fossa cheia, frequência ideal, preços praticados, o que não jogar na fossa e como contratar empresa licenciada.',
     canonical: '/servicos/guia-limpa-fossa',
@@ -55,7 +55,7 @@ const GuiaLimpaFossaPage = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: 'Limpa fossa: quando e como limpar a fossa séptica',
+        headline: 'Limpa fossa em Curitiba: quando e como limpar a fossa séptica',
         description:
           'Guia prático sobre limpeza de fossa séptica: sinais de saturação, frequência recomendada, custos e cuidados de segurança em Curitiba e Região Metropolitana.',
         inLanguage: 'pt-BR',
@@ -70,7 +70,7 @@ const GuiaLimpaFossaPage = () => {
       <section className="bg-primary text-primary-foreground py-14">
         <div className="container mx-auto px-4 max-w-3xl">
           <h1 className="text-3xl md:text-4xl font-black mb-4">
-            Limpa fossa: quando limpar, quanto custa e como contratar
+            Limpa fossa em Curitiba: quando limpar, quanto custa e como contratar
           </h1>
           <p className="text-lg text-primary-foreground">
             Resposta direta: uma fossa séptica residencial deve ser esvaziada a cada 1 a 2 anos, ou

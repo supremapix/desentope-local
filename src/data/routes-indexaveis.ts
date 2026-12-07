@@ -18,13 +18,17 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05 e 2026-12-07).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
   '/': '2026-12-05',
   '/servicos/desentupimento-vaso-sanitario': '2026-12-05',
   '/servicos/camera-inspecao-esgoto': '2026-12-05',
+  '/servicos/desentupimento-esgoto-residencial': '2026-12-07',
+  '/servicos/desentupimento-esgoto-comercial': '2026-12-07',
+  '/servicos/limpa-fossa': '2026-12-07',
+  '/servicos/guia-limpa-fossa': '2026-12-07',
 };
 
 /**
