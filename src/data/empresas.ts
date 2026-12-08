@@ -1430,20 +1430,20 @@ const empresasReais: Empresa[] = [
   },
   {
     "slug": "imperio-da-beleza-sitio-cercado",
-    "nome": "Studio Império da Beleza",
-    "titleSeo": "Studio Império da Beleza no Sítio Cercado | Trancista e loja de cabelos",
+    "nome": "Studio Império da Beleza | Trancista no Sítio Cercado",
+    "titleSeo": "Trancista em Curitiba e no Sítio Cercado | Studio Império da Beleza",
     "logo": "https://studioimperiodabeleza.aloanuncio.com.br/logo-header-transparente.png",
     "fotoCapa": "https://studioimperiodabeleza.aloanuncio.com.br/fachada.jpg",
     "fotos": [
       "https://studioimperiodabeleza.aloanuncio.com.br/fachada.jpg"
     ],
-    "descricao": "Trancista, manicure e pedicure no Sítio Cercado, Curitiba. Loja de cabelos orgânicos, apliques e cosméticos capilares.",
-    "descricaoLonga": "O Studio Império da Beleza fica na Rua Tenente Arailton Vicente Alves, 32, no Sítio Cercado, Curitiba. Para agendar tranças, manicure ou pedicure, consulte horários e valores pelo WhatsApp. Para comprar cabelos orgânicos, apliques ou cosméticos, informe modelo, cor e quantidade e confirme a disponibilidade.",
+    "descricao": "Trancista em Curitiba: box braids, nagô, fulani, entrelace e twists com atendimento presencial no Sítio Cercado.",
+    "descricaoLonga": "O Studio Império da Beleza atende presencialmente na Rua Tenente Arailton Vicente Alves, 32, no Sítio Cercado, em Curitiba. Quem vem do Bairro Novo, Pinheirinho, Xaxim, Umbará, Ganchinho, Boqueirão ou de outros bairros pode agendar box braids, trança nagô, fulani, entrelace e twists na mesma unidade. Envie pelo WhatsApp uma foto do estilo desejado e informe o comprimento para consultar valor, material e horário. O salão também oferece manicure e pedicure e vende cabelos, apliques e cosméticos.",
     "whatsapp": "5541995888555",
     "telefone": "(41) 99588-8555",
     "endereco": "Rua Tenente Arailton Vicente Alves, 32 — Sítio Cercado — Curitiba/PR",
     "googleMapsUrl": "https://share.google/5ZaWv90wFgcJU0Ze9",
-    "site": "https://studioimperiodabeleza.aloanuncio.com.br/",
+    "site": "https://studioimperiodabeleza.shop/",
     "cidadeBase": "Curitiba",
     "estadoBase": "PR",
     "verificada": false,
@@ -1455,7 +1455,13 @@ const empresasReais: Empresa[] = [
     ],
     "servicosOferecidos": [],
     "bairrosAtendidos": [
-      "sitio-cercado"
+      "sitio-cercado",
+      "bairro-novo",
+      "pinheirinho",
+      "xaxim",
+      "umbara",
+      "ganchinho",
+      "boqueirao"
     ],
     "cidadesAtendidas": [
       "Curitiba"
@@ -1469,6 +1475,10 @@ const empresasReais: Empresa[] = [
       {
         "pergunta": "Onde fica o Studio Império da Beleza?",
         "resposta": "Na Rua Tenente Arailton Vicente Alves, 32, no Sítio Cercado, em Curitiba. Confira a fachada e a rota no site oficial."
+      },
+      {
+        "pergunta": "Como agendar tranças no Sítio Cercado?",
+        "resposta": "Envie uma foto de referência pelo WhatsApp e indique o comprimento desejado. O Studio confirma valor, material e disponibilidade antes da visita ao salão."
       },
       {
         "pergunta": "Como consultar uma cor de cabelo para tranças ou aplique?",
