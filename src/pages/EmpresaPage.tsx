@@ -158,7 +158,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 <div className="mt-6 grid gap-2 border-t border-slate-700 pt-5 sm:flex sm:flex-wrap">
                   <WhatsAppButton
                     whatsapp={empresa.whatsapp}
-                    mensagem={isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
+                    mensagem={isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de saber os horários para fazer tranças no Sítio Cercado.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
                     size="lg"
                     className="justify-center focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                     label="Solicitar orçamento"
@@ -234,7 +234,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 {empresa.whatsapp && (
                 <WhatsAppButton
                   whatsapp={empresa.whatsapp}
-                  mensagem={isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de consultar um produto.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
+                  mensagem={isEngeum ? "Olá! Vi o anúncio da Engeum Engenharia pela Suprema Mídia e gostaria de solicitar um orçamento." : isBeautyStore ? 'Olá! Vi o perfil da Império da Beleza no Serviços no Bairro e gostaria de saber os horários para fazer tranças no Sítio Cercado.' : `Olá! Vi o perfil da ${empresa.nome} no Serviços no Bairro e gostaria de solicitar um orçamento. [via perfil - servicosnobairro.com.br]`}
                   size="lg"
                   label="CHAMAR NO WHATSAPP"
                 />
@@ -391,6 +391,13 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                   <div className="mt-2">
                     <a href={empresa.site} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline font-medium">
                       🌐 {empresa.site}
+                    </a>
+                  </div>
+                )}
+                {empresa.slug === "imperio-da-beleza-sitio-cercado" && (
+                  <div className="mt-2">
+                    <a href="https://studioimperiodabeleza.aloanuncio.com.br/" target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline font-medium">
+                      Site anterior do Studio Império da Beleza
                     </a>
                   </div>
                 )}
