@@ -18,7 +18,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05 e 2026-12-07).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07 e 2026-12-09).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
@@ -29,6 +29,17 @@ export const sitemapLastmod: Record<string, string> = {
   '/servicos/desentupimento-esgoto-comercial': '2026-12-07',
   '/servicos/limpa-fossa': '2026-12-07',
   '/servicos/guia-limpa-fossa': '2026-12-07',
+  '/curitiba': '2026-12-09',
+  '/curitiba/centro': '2026-12-09',
+  '/curitiba/batel': '2026-12-09',
+  '/curitiba/agua-verde': '2026-12-09',
+  '/curitiba/portao': '2026-12-09',
+  '/curitiba/pinheirinho': '2026-12-09',
+  '/curitiba/boqueirao': '2026-12-09',
+  '/curitiba/cajuru': '2026-12-09',
+  '/curitiba/sitio-cercado': '2026-12-09',
+  '/curitiba/santa-felicidade': '2026-12-09',
+  '/curitiba/cidade-industrial': '2026-12-09',
 };
 
 /**

@@ -46,7 +46,12 @@ const perguntas = [
   {
     pergunta: 'Como funciona a busca por bairro em Curitiba?',
     resposta:
-      `Os bairros estão agrupados nas ${totalRegionais} regionais usadas nesta plataforma. Cada página de bairro reúne as empresas que atendem a região, as características hidráulicas típicas do local, os problemas mais frequentes ali e perguntas específicas daquele bairro.`,
+      `Os bairros estão agrupados nas ${totalRegionais} regionais usadas nesta plataforma. Cada página de bairro reúne as empresas que declaram atender aquele endereço, orientações para preparar o chamado, os bairros vizinhos da mesma regional e perguntas frequentes sobre a contratação no local.`,
+  },
+  {
+    pergunta: 'Como encontrar empresas perto de mim em Curitiba?',
+    resposta:
+      'Escolha primeiro o seu bairro na lista por regional desta página — por exemplo, no Centro, no Batel, no Água Verde, no Portão, no Pinheirinho, no Boqueirão, no Cajuru ou no Sítio Cercado. Cada página de bairro reúne as empresas que declaram atender aquele endereço, com contato direto por WhatsApp. Confira no perfil a área de atendimento antes de pedir o orçamento: estar listado no bairro indica cobertura declarada, não uma filial instalada no local.',
   },
   {
     pergunta: 'Atende a Região Metropolitana de Curitiba?',
@@ -60,9 +65,9 @@ const perguntas = [
 
 const CuritibaHubPage = () => {
   useSEO({
-    title: 'Serviços em Curitiba: Profissionais por Bairro | Serviços no Bairro',
+    title: 'Serviços no Bairro em Curitiba | Profissionais Perto de Você',
     description:
-      'Consulte serviços por bairro de Curitiba e guias de mudanças, transportes e entregas. Veja orientações, perfis e limites de cobertura dos cadastros.',
+      'Encontre empresas e profissionais perto de você em Curitiba: encanadores, desentupidoras e guias de mudanças, transportes e entregas, organizados por bairro e regional.',
     canonical: '/curitiba',
     geoPlacename: 'Curitiba, Paraná',
     jsonLd: [
@@ -104,7 +109,7 @@ const CuritibaHubPage = () => {
             Serviços em Curitiba:<br className="hidden md:block" /> Encontre Profissionais no Seu Bairro
           </h1>
           <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto">
-            Desentupidoras e encanadores organizados por bairro e regional da capital paranaense
+            Encanadores, desentupidoras e outros serviços organizados por bairro e regional da capital paranaense
           </p>
           <SearchBar />
         </div>
@@ -116,9 +121,10 @@ const CuritibaHubPage = () => {
           <div className="rounded-xl border bg-card p-5 md:p-6">
             <h2 className="text-xl font-bold mb-3">Onde encontrar prestadores de serviços em Curitiba?</h2>
             <p className="text-muted-foreground">
-              O Serviços no Bairro organiza desentupidoras e encanadores pelos bairros de Curitiba, agrupados
-              nas {totalRegionais} regionais usadas nesta plataforma. Escolha a regional, depois o bairro, e veja
-              as empresas que atendem aquele endereço. O diretório não executa os serviços: ele conecta você
+              O Serviços no Bairro organiza empresas e profissionais pelos bairros de Curitiba, agrupados
+              nas {totalRegionais} regionais usadas nesta plataforma — com foco em encanadores e desentupidoras
+              e guias de mudanças, transportes e entregas. Escolha a regional, depois o bairro, e veja
+              as empresas que declaram atender aquele endereço. O diretório não executa os serviços: ele conecta você
               diretamente à empresa, por WhatsApp, sem custo para o morador.
             </p>
           </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getBairroBySlug } from '@/data/bairros';
+import { getBairroBySlug, todosBairros } from '@/data/bairros';
 import { cidadesRMC } from '@/data/cidades-rmc';
 import { getEmpresasPorBairro, getEmpresasPorCidade } from '@/data/empresas';
 import { CompanyCard } from '@/components/CompanyCard';
@@ -26,17 +26,23 @@ export default function BairroPage() {
   const localCompleto = ficha || bairroData ? `${nome}, ${cidadeNome}` : cidadeNome;
   const path = cidade ? `/rmc/${cidade}/${localidade}` : `${bairroData ? '/curitiba' : '/rmc'}/${bairro}`;
   const empresas = !valido ? [] : bairroData ? getEmpresasPorBairro(bairro) : getEmpresasPorCidade(cidadeData!.slug);
-  const perguntas = localQuestions(localCompleto);
+  // Bairro de Curitiba leva sempre "no" (regra editorial do portal): no Centro, no Água Verde.
+  const noLocal = bairroData ? `no ${nome}, Curitiba` : `em ${localCompleto}`;
+  const vizinhos = bairroData ? bairroData.vizinhos.map(slug => todosBairros.find(v => v.slug === slug)).filter(Boolean) : [];
+  const perguntas = [...localQuestions(localCompleto), ...(bairroData ? [{
+    pergunta: `Quais bairros ficam perto do ${nome}, em Curitiba?`,
+    resposta: `O ${nome} faz parte da Regional ${bairroData.regional} de Curitiba${vizinhos.length ? `, junto de bairros como ${vizinhos.map(v => v!.nome).join(', ')}` : ''}. Se o endereço do atendimento ficar na divisa, confira também as páginas desses bairros vizinhos: a cobertura declarada por cada empresa pode variar de um bairro para o outro.`,
+  }] : [])];
   const breadcrumbs = [{ name: 'Início', url: '/' },
     ...(cidadeData && ficha ? [{ name: cidadeNome, url: `/rmc/${cidadeData.slug}` }] : bairroData ? [{ name: 'Curitiba', url: '/curitiba' }] : []),
     { name: nome, url: path }];
 
   useSEO({
-    title: `Encanadores e desentupidoras em ${localCompleto} | Serviços no Bairro`,
-    description: `Encontre prestadores para ${localCompleto}. Compare serviços, prepare o orçamento e fale direto com cada empresa. Guia local de encanamento e desentupimento.`,
+    title: `Encanadores e desentupidoras ${noLocal} | Serviços no Bairro`,
+    description: `Encontre encanadores e desentupidoras ${noLocal}${bairroData ? `, na Regional ${bairroData.regional}` : ''}. Compare empresas que atendem o bairro, prepare o orçamento e fale direto pelo WhatsApp.`,
     canonical: path, omitGeo: true, noindex: !valido,
     jsonLd: [buildBreadcrumbSchema(breadcrumbs), {
-      '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Encanadores e desentupidoras em ${localCompleto}`,
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Encanadores e desentupidoras ${noLocal}`,
       url: `${BASE}${path}`, about: { '@type': 'Place', name: localCompleto },
       mainEntity: { '@type': 'ItemList', numberOfItems: empresas.length, itemListElement: empresas.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.nome, url: `${BASE}/empresa/${e.slug}` })) },
     }, buildFAQSchema(perguntas)],
@@ -48,17 +54,17 @@ export default function BairroPage() {
     <nav aria-label="Caminho da página" className="flex flex-wrap gap-2 text-sm mb-6">{breadcrumbs.map((b, i) => <span key={b.url}>{i > 0 && <span aria-hidden="true"> / </span>}{i === breadcrumbs.length - 1 ? b.name : <Link to={b.url} className="text-primary underline">{b.name}</Link>}</span>)}</nav>
     <header className="rounded-2xl bg-muted p-6 md:p-10 mb-8">
       <p className="text-sm font-semibold text-primary mb-2">Guia local • Contato direto com prestadores</p>
-      <h1 className="text-2xl md:text-4xl font-black mb-4">Encanadores e desentupidoras em {localCompleto}</h1>
+      <h1 className="text-2xl md:text-4xl font-black mb-4">Encanadores e desentupidoras {noLocal}</h1>
       <p className="text-muted-foreground leading-relaxed mb-5">Precisa resolver um entupimento, vazamento ou reparo hidráulico? Compare os perfis abaixo e combine o atendimento diretamente com a empresa escolhida. O Serviços no Bairro é um guia de prestadores independentes, não uma única desentupidora.</p>
       <div className="flex flex-wrap gap-3"><a href="#empresas-locais" className="inline-flex items-center justify-center min-h-12 rounded-lg px-5 bg-primary text-primary-foreground font-bold">Ver empresas e contatos</a><a href="#planejar" className="inline-flex items-center min-h-12 rounded-lg px-5 border font-semibold">Preparar meu orçamento</a>{cadastro && !ficha && <a href="#bairros-da-cidade" className="inline-flex items-center min-h-12 rounded-lg px-5 border font-semibold">Escolher bairro</a>}</div>
     </header>
     <div className="mb-8"><SearchBar /></div>
 
     <section className="mb-10" aria-labelledby="orientacao-local">
-      <h2 id="orientacao-local" className="text-xl font-bold mb-3">Atendimento em {localCompleto}: como orientar o chamado</h2>
+      <h2 id="orientacao-local" className="text-xl font-bold mb-3">Atendimento {noLocal}: como orientar o chamado</h2>
       {ficha ? <><p className="leading-relaxed mb-3">{ficha.contexto}</p><p className="leading-relaxed mb-3">{ficha.orientacao}</p><a href={ficha.fonte} target="_blank" rel="noopener noreferrer" className="text-primary underline text-sm">Consultar referência municipal do bairro</a></> : <>
         <p className="leading-relaxed mb-3">{cadastro?.contexto || `Para um atendimento em ${localCompleto}, informe o endereço completo e o nome usado no cadastro do imóvel. Bairro e cidade precisam acompanhar o ponto de referência para evitar confusão com localidades de mesmo nome.`}</p>
-        <p className="leading-relaxed">{bairroData ? `No pedido para ${nome}, Curitiba, diferencie o ponto do problema do endereço de acesso: em apartamento ou condomínio, indique bloco, portaria e quem libera as áreas comuns. Se o nome de uma vila ou loteamento for mais conhecido, informe também o bairro do endereço.` : `A cobertura inclui os bairros de ${cidadeNome}. Para cada chamado, combine serviço, disponibilidade, deslocamento e acesso diretamente com o prestador. Atendimento na cidade não significa que a empresa tenha uma filial em cada bairro.`}</p>
+        <p className="leading-relaxed">{bairroData ? `O ${nome} pertence à Regional ${bairroData.regional} de Curitiba. No pedido de atendimento, diferencie o ponto do problema do endereço de acesso: em apartamento ou condomínio, indique bloco, portaria e quem libera as áreas comuns. Se o nome de uma vila ou loteamento for mais conhecido, informe também o bairro do endereço.` : `A cobertura inclui os bairros de ${cidadeNome}. Para cada chamado, combine serviço, disponibilidade, deslocamento e acesso diretamente com o prestador. Atendimento na cidade não significa que a empresa tenha uma filial em cada bairro.`}</p>
       </>}
       <div className="grid md:grid-cols-3 gap-4 mt-5">
         <article className="border rounded-xl p-5"><h3 className="font-bold mb-2">Casa ou sobrado</h3><p className="text-sm leading-relaxed">Informe se o problema está em pia, ralo, vaso ou área externa, quais ambientes são afetados e onde ficam os acessos à tubulação.</p></article>
@@ -79,8 +85,9 @@ export default function BairroPage() {
       <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{cadastro.bairros.filter(n => normalizar(n).includes(normalizar(filtroBairros))).map(n => { const individual = fichasBairrosRMC.find(f => f.cidade === cidadeData!.slug && f.slug === slugLocal(n)); return <li key={n} className="border rounded-xl p-4"><h3 className="font-bold mb-2">{n}</h3><p className="text-xs text-muted-foreground mb-2">{cadastro.classificacoes[n]}</p>{individual ? <Link to={`/rmc/${cidadeData!.slug}/${individual.slug}`} className="text-primary underline">Guia do bairro →</Link> : <a href="#empresas-locais" className="text-primary underline">Consultar prestadores da cidade</a>}</li>; })}</ul>
       {!cadastro.bairros.some(n => normalizar(n).includes(normalizar(filtroBairros))) && <p role="status" className="mt-4">Nome não localizado neste índice. Confira a grafia ou consulte o prestador informando seu endereço completo.</p>}<p className="text-sm mt-5">Nomes e classificação: <a href={cadastro.fonte} target="_blank" rel="noopener noreferrer" className="text-primary underline">fonte municipal</a>. {cadastro.nota}</p></section>}
 
+    {bairroData && vizinhos.length > 0 && <section className="mb-12" aria-labelledby="bairros-vizinhos"><h2 id="bairros-vizinhos" className="text-2xl font-bold mb-3">Bairros vizinhos na Regional {bairroData.regional}</h2><p className="text-muted-foreground mb-4">Se o endereço ficar na divisa do {nome} ou você quiser comparar a cobertura declarada nas páginas ao lado, consulte também:</p><div className="flex flex-wrap gap-3">{vizinhos.map(v => <Link key={v!.slug} to={`/curitiba/${v!.slug}`} className="border rounded-lg px-4 py-3 hover:text-primary">Encanadores no {v!.nome}</Link>)}</div></section>}
     <LocalRequestPlanner key={path} place={localCompleto} />
-    <section className="mb-12" aria-labelledby="duvidas"><h2 id="duvidas" className="text-2xl font-bold mb-4">Dúvidas sobre atendimento em {localCompleto}</h2><div className="space-y-3">{perguntas.map(q => <details key={q.pergunta} className="border rounded-xl p-5"><summary className="font-bold cursor-pointer min-h-8">{q.pergunta}</summary><p className="mt-3 leading-relaxed">{q.resposta}</p></details>)}</div></section>
+    <section className="mb-12" aria-labelledby="duvidas"><h2 id="duvidas" className="text-2xl font-bold mb-4">Dúvidas sobre atendimento {noLocal}</h2><div className="space-y-3">{perguntas.map(q => <details key={q.pergunta} className="border rounded-xl p-5"><summary className="font-bold cursor-pointer min-h-8">{q.pergunta}</summary><p className="mt-3 leading-relaxed">{q.resposta}</p></details>)}</div></section>
     <aside className="border rounded-xl p-5 mb-10"><h2 className="font-bold mb-2">Cuidados com a rede de esgoto</h2><p className="text-sm leading-relaxed">Evite descartar óleo e objetos no vaso ou no ralo. Água de chuva e esgoto têm destinos diferentes; uma avaliação técnica ajuda a identificar ligações inadequadas. <a href="https://www.sanepar.com.br/ligacao-na-rede" className="text-primary underline" target="_blank" rel="noopener noreferrer">Veja as orientações da Sanepar</a>.</p></aside>
     <nav aria-label="Outras localidades" className="border-t pt-6"><h2 className="font-bold mb-4">Continue por cidade e bairro</h2><div className="flex flex-wrap gap-3"><Link to="/curitiba" className="border rounded-lg px-4 py-3">Curitiba</Link>{cidadesRMC.filter(c => !cidadeData || c.slug !== cidadeData.slug || ficha).map(c => <Link key={c.slug} to={`/rmc/${c.slug}`} className="border rounded-lg px-4 py-3 hover:text-primary">{c.nome}</Link>)}</div></nav>
   </div>;
