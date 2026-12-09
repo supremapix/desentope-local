@@ -1729,6 +1729,53 @@ const empresasReais: Empresa[] = [
       }
     ]
   },
+  {
+    "slug": "jaj-decoracoes-drywall-curitiba",
+    "nome": "J A J Decorações | Drywall e gesso em Curitiba",
+    "titleSeo": "J A J Decorações: drywall e gesso no Pinheirinho, Curitiba",
+    "slogan": "Drywall, gesso e sancas de LED no Pinheirinho",
+    "fotoCapa": "https://jajdecoracoes.com.br/assets/img/og-1200x630.png",
+    "fotos": [],
+    "descricao": "Drywall, divisórias, gesso e iluminação embutida no Pinheirinho, Curitiba.",
+    "descricaoLonga": "A J A J Decorações, no Pinheirinho, instala paredes e divisórias de drywall, forros de gesso, sancas com LED e isolamento acústico e térmico. A equipe também avalia fechamentos em Glasroc e placas cimentícias e projetos em Light Steel Frame. Para orçar, envie o bairro, as medidas aproximadas e fotos do ambiente, se tiver.",
+    "whatsapp": "5541999678730",
+    "telefone": "(41) 99967-8730",
+    "email": "info@jajdecoracoes.com.br",
+    "endereco": "Rua Abdias Galdino da Silva, 334 A, Pinheirinho, Curitiba - PR",
+    "cep": "81825-236",
+    "site": "https://jajdecoracoes.com.br/",
+    "cidadeBase": "Curitiba",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": false,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "construcao"
+    ],
+    "servicosOferecidos": [],
+    "bairrosAtendidos": [
+      "pinheirinho"
+    ],
+    "cidadesAtendidas": [
+      "curitiba"
+    ],
+    "formasPagamento": [],
+    "horarios": [],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Como pedir um orçamento de drywall em Curitiba?",
+        "resposta": "Envie pelo WhatsApp o bairro, o serviço desejado e as medidas aproximadas. Fotos do local ajudam a equipe a orientar os próximos passos."
+      },
+      {
+        "pergunta": "Qual a diferença entre uma divisória de drywall e uma sanca?",
+        "resposta": "A divisória separa ambientes; a sanca é um detalhe do forro que pode receber iluminação indireta. A equipe avalia cada solução conforme o espaço."
+      }
+    ]
+  },
 ];
 
 // Inject real companies into cache/search
