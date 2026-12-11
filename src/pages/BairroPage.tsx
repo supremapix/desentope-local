@@ -29,7 +29,14 @@ export default function BairroPage() {
   // Bairro de Curitiba leva sempre "no" (regra editorial do portal): no Centro, no Água Verde.
   const noLocal = bairroData ? `no ${nome}, Curitiba` : `em ${localCompleto}`;
   const vizinhos = bairroData ? bairroData.vizinhos.map(slug => todosBairros.find(v => v.slug === slug)).filter(Boolean) : [];
-  const perguntas = [...localQuestions(localCompleto), ...(bairroData ? [{
+  const guiasCidade = cidadeData ? fichasBairrosRMC.filter(f => f.cidade === cidadeData.slug) : [];
+  const perguntas = [...localQuestions(localCompleto), ...(cidadeData && !ficha ? [{
+    pergunta: `Como encontrar empresas perto de mim em ${cidadeNome}?`,
+    resposta: `Nesta página você compara os perfis que declaram atendimento em ${cidadeNome}${cadastro ? ` e nos ${cadastro.bairros.length} bairros e localidades do índice municipal abaixo` : ''}. Escolha a empresa, confira os serviços anunciados e fale direto pelo telefone ou WhatsApp do cadastro, informando bairro, endereço completo e o problema. Atendimento na cidade não significa filial em cada bairro: confirme cobertura, deslocamento e disponibilidade com o prestador antes de autorizar a visita.`,
+  }, ...(guiasCidade.length ? [{
+    pergunta: `Quais bairros de ${cidadeNome} têm guia próprio no Serviços no Bairro?`,
+    resposta: `Os guias individuais publicados para ${cidadeNome} são: ${guiasCidade.map(f => f.nome).join(', ')}. Os demais bairros e localidades aparecem no índice desta página e compartilham os prestadores da cidade; ao pedir orçamento, informe sempre o nome do bairro junto do endereço completo.`,
+  }] : [])] : []), ...(bairroData ? [{
     pergunta: `Quais bairros ficam perto do ${nome}, em Curitiba?`,
     resposta: `O ${nome} faz parte da Regional ${bairroData.regional} de Curitiba${vizinhos.length ? `, junto de bairros como ${vizinhos.map(v => v!.nome).join(', ')}` : ''}. Se o endereço do atendimento ficar na divisa, confira também as páginas desses bairros vizinhos: a cobertura declarada por cada empresa pode variar de um bairro para o outro.`,
   }] : [])];
@@ -39,7 +46,7 @@ export default function BairroPage() {
 
   useSEO({
     title: `Encanadores e desentupidoras ${noLocal} | Serviços no Bairro`,
-    description: `Encontre encanadores e desentupidoras ${noLocal}${bairroData ? `, na Regional ${bairroData.regional}` : ''}. Compare empresas que atendem o bairro, prepare o orçamento e fale direto pelo WhatsApp.`,
+    description: `Encontre encanadores e desentupidoras ${noLocal}${bairroData ? `, na Regional ${bairroData.regional}` : ''}. Compare empresas perto de você que atendem ${bairroData ? 'o bairro' : `${cidadeNome} e seus bairros`}, prepare o orçamento e fale direto pelo WhatsApp.`,
     canonical: path, omitGeo: true, noindex: !valido,
     jsonLd: [buildBreadcrumbSchema(breadcrumbs), {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Encanadores e desentupidoras ${noLocal}`,
@@ -72,6 +79,11 @@ export default function BairroPage() {
         <article className="border rounded-xl p-5"><h3 className="font-bold mb-2">Comércio</h3><p className="text-sm leading-relaxed">Descreva como o problema afeta a operação e informe restrições de circulação, acesso às caixas e janelas possíveis para a manutenção.</p></article>
       </div>
     </section>
+
+    {cidadeData && !ficha && <section className="mb-12" aria-labelledby="perto-de-mim"><h2 id="perto-de-mim" className="text-2xl font-bold mb-3">Empresas perto de mim em {cidadeNome}: por onde começar</h2>
+      <p className="leading-relaxed mb-3">{cidadeData.slug === 'sao-jose-dos-pinhais' ? 'São José dos Pinhais reúne 41 bairros e localidades no índice municipal consultado, de áreas centrais como o Centro a regiões como Borda do Campo, Guatupê e a Área Institucional Aeroportuária. Como destinos com nomes parecidos podem ficar longe um do outro, o chamado precisa trazer bairro, rua, número e um ponto de referência: é isso que permite ao prestador confirmar se atende o seu endereço e como será o deslocamento.' : cidadeData.slug === 'pinhais' ? 'Pinhais tem 15 bairros no mapa municipal — entre eles Centro, Weissópolis, Vargem Grande, Emiliano Perneta, Pineville e Atuba — e o GeoPinhais separa bairro de loteamento, distinção que evita confusão na hora de localizar o imóvel. Informe o bairro do endereço e, se o nome do loteamento ou condomínio for o mais conhecido, cite os dois ao pedir orçamento.' : cidadeData.slug === 'colombo' ? 'Colombo soma 42 bairros listados pela Prefeitura, separados entre área urbana — como Centro, Guaraituba, Maracanã, Osasco e Roça Grande — e área rural. Rodovia da Uva e Estrada da Ribeira são referências de acesso, mas não substituem o endereço: em bairro rural, acrescente ponto de referência e condições de acesso para o prestador avaliar deslocamento e equipamento.' : `Para comparar prestadores em ${cidadeNome}, comece pelo bairro do endereço: a cobertura declarada por cada empresa pode variar dentro da própria cidade. Informe rua, número, ponto de referência e o problema ao falar com o cadastro escolhido.`}</p>
+      <p className="leading-relaxed mb-4">{cidadeNome} fica a cerca de {cidadeData.distanciaKm} km de Curitiba, na Região Metropolitana. {guiasCidade.length ? <>Bairros com guia próprio nesta cidade: {guiasCidade.map((f, i) => <span key={f.slug}>{i > 0 && ', '}<Link to={`/rmc/${cidadeData.slug}/${f.slug}`} className="text-primary underline">{f.nome}</Link></span>)}. </> : ''}Para os demais bairros, use o índice completo mais abaixo e os perfis de empresas desta página.</p>
+    </section>}
 
     <section id="empresas-locais" className="scroll-mt-24 mb-12" aria-labelledby="empresas-titulo"><h2 id="empresas-titulo" className="text-2xl font-bold mb-3">Empresas para consultar {noLocal}</h2><p className="text-muted-foreground mb-5">Escolha o cadastro e use o telefone ou WhatsApp dele. Os serviços e condições variam entre as empresas; confirme a solução adequada ao seu imóvel.</p>
       {empresas.length ? <div className="space-y-4">{empresas.map(e => <CompanyCard key={e.slug} empresa={e} />)}</div> : <p className="rounded-xl border p-5">A seleção de perfis desta cidade está em atualização. <Link to="/busca" className="text-primary underline">Consulte os prestadores no guia</Link> e confirme o atendimento ao seu endereço.</p>}
