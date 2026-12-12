@@ -5,7 +5,7 @@ import { bairrosSaoPauloSlugs, cidadesSaoPauloSlugs, bairrosOsascoSlugs, cidades
 import { bairrosSantaCatarinaSlugs, cidadesSantaCatarinaSlugs } from '@/data/cidades-sc';
 
 // Segmentos que NÃO devem aparecer nas listagens hidráulicas por bairro/cidade
-const SEGMENTOS_NAO_HIDRAULICOS = ['motofrete', 'lavanderia', 'refrigeracao', 'construcao', 'madeireira', 'religiao', 'grafica', 'beleza'] as const;
+const SEGMENTOS_NAO_HIDRAULICOS = ['motofrete', 'lavanderia', 'refrigeracao', 'construcao', 'madeireira', 'religiao', 'grafica', 'beleza', 'academias', 'cozinhas-industriais'] as const;
 function isSegmentoHidraulico(emp: Empresa): boolean {
   return !emp.tipoServico.some(t => (SEGMENTOS_NAO_HIDRAULICOS as readonly string[]).includes(t));
 }
@@ -1773,6 +1773,125 @@ const empresasReais: Empresa[] = [
       {
         "pergunta": "Qual a diferença entre uma divisória de drywall e uma sanca?",
         "resposta": "A divisória separa ambientes; a sanca é um detalhe do forro que pode receber iluminação indireta. A equipe avalia cada solução conforme o espaço."
+      }
+    ]
+  },
+  {
+    "slug": "academia-impacto-sitio-cercado-curitiba",
+    "nome": "Academia Impacto",
+    "titleSeo": "Academia Impacto: musculação e artes marciais no Sítio Cercado",
+    "slogan": "Musculação, artes marciais e dança na Rua Marte",
+    "logo": "https://academiaimpacto.shop/assets/img/logo.svg",
+    "fotoCapa": "https://academiaimpacto.shop/assets/img/logo.svg",
+    "fotos": [],
+    "descricao": "Academia no Sítio Cercado, em Curitiba, com musculação, artes marciais e dança. Veja as modalidades e consulte os horários no site oficial.",
+    "descricaoLonga": "Academia no Sítio Cercado, em Curitiba, com musculação, artes marciais e dança. Veja as modalidades e consulte os horários no site oficial. Musculação: Conheça a estrutura e confira como começar a treinar no Sítio Cercado. Artes marciais: Consulte as modalidades e os horários das turmas no site da academia. Dança: Veja as aulas oferecidas e consulte a equipe para escolher uma turma.",
+    "whatsapp": "",
+    "telefone": "",
+    "endereco": "Rua Marte, 1196, Sítio Cercado, Curitiba - PR",
+    "site": "https://academiaimpacto.shop/",
+    "cidadeBase": "Curitiba",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": false,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "academias"
+    ],
+    "servicosOferecidos": [],
+    "bairrosAtendidos": [
+      "sitio-cercado"
+    ],
+    "cidadesAtendidas": [
+      "curitiba"
+    ],
+    "formasPagamento": [],
+    "horarios": [],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Onde fica a Academia Impacto no Sítio Cercado?",
+        "resposta": "A unidade fica na Rua Marte, 1196, no Sítio Cercado, em Curitiba, perto do terminal do bairro."
+      },
+      {
+        "pergunta": "Como consultar aulas e horários?",
+        "resposta": "Acesse o site oficial, escolha a modalidade de interesse e confirme horários e disponibilidade com a equipe da academia."
+      }
+    ]
+  },
+  {
+    "slug": "euroinox-cozinhas-industriais-curitiba",
+    "nome": "Euroinox Cozinhas Industriais",
+    "titleSeo": "Euroinox: cozinhas industriais e equipamentos em inox em Curitiba",
+    "slogan": "Bancadas, coifas e tanques em inox sob medida",
+    "logo": "https://euroinox.digital/assets/euroinox-compartilhar-v2.jpg",
+    "fotoCapa": "https://euroinox.digital/assets/euroinox-compartilhar-v2.jpg",
+    "fotos": [],
+    "descricao": "Equipamentos em aço inox sob medida para cozinhas profissionais. Consulte mesas, coifas, tanques, prateleiras e carrinhos da Euroinox, no Pinheirinho.",
+    "descricaoLonga": "Equipamentos em aço inox sob medida para cozinhas profissionais. Consulte mesas, coifas, tanques, prateleiras e carrinhos da Euroinox, no Pinheirinho. Mesas, bancadas e prateleiras em inox: Consulte opções sob medida para áreas de preparo, organização e apoio de cozinhas profissionais. Coifas e tanques para cozinhas industriais: Informe as medidas e a rotina de uso para a equipe avaliar a configuração da exaustão ou da área de lavagem. Carrinhos em aço inox: Consulte opções para movimentação e apoio de produção conforme o espaço e a operação.",
+    "whatsapp": "5541988194446",
+    "telefone": "(41) 98819-4446",
+    "email": "info@euroinox.digital",
+    "endereco": "Rua Maringá, 673, Pinheirinho, Curitiba - PR",
+    "site": "https://euroinox.digital/",
+    "cidadeBase": "Curitiba",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": false,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "cozinhas-industriais"
+    ],
+    "servicosOferecidos": [],
+    "bairrosAtendidos": [
+      "pinheirinho"
+    ],
+    "cidadesAtendidas": [
+      "curitiba"
+    ],
+    "formasPagamento": [],
+    "horarios": [
+      {
+        "dia": "Segunda",
+        "abertura": "08:00",
+        "fechamento": "17:45"
+      },
+      {
+        "dia": "Terça",
+        "abertura": "08:00",
+        "fechamento": "17:45"
+      },
+      {
+        "dia": "Quarta",
+        "abertura": "08:00",
+        "fechamento": "17:45"
+      },
+      {
+        "dia": "Quinta",
+        "abertura": "08:00",
+        "fechamento": "17:45"
+      },
+      {
+        "dia": "Sexta",
+        "abertura": "08:00",
+        "fechamento": "17:45"
+      }
+    ],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Como pedir orçamento de peças em inox sob medida?",
+        "resposta": "Informe o tipo de peça, a finalidade, as medidas aproximadas e a cidade; fotos do local ajudam a avaliar o projeto."
+      },
+      {
+        "pergunta": "Onde fica a Euroinox em Curitiba?",
+        "resposta": "O endereço comercial informado no site oficial é Rua Maringá, 673, no Pinheirinho. Confirme antes de se deslocar."
       }
     ]
   },

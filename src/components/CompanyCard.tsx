@@ -20,6 +20,7 @@ const categorias: Record<Empresa['tipoServico'][number], string> = {
   consorcios: 'Consórcios',
   'assistencia-tecnica': 'Assistência técnica',
   'cozinhas-industriais': 'Cozinhas industriais',
+  academias: 'Academias e atividades físicas',
 };
 
 interface CompanyCardProps {
@@ -83,7 +84,7 @@ export function CompanyCard({ empresa }: CompanyCardProps) {
               </div>
             </div>
 
-            {(!empresa.tipoServico.includes('beleza') || empresa.totalAvaliacoes > 0) && <div className="mt-1">
+            {(!empresa.tipoServico.some(t => ['beleza', 'academias', 'cozinhas-industriais'].includes(t)) || empresa.totalAvaliacoes > 0) && <div className="mt-1">
               <RatingStars nota={empresa.notaMedia} total={empresa.totalAvaliacoes} />
             </div>}
 
