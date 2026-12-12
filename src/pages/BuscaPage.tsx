@@ -176,6 +176,8 @@ const BuscaPage = () => {
                     { value: 'lavanderia', label: 'Lavanderia e passadoria' },
                     { value: 'refrigeracao', label: 'Refrigeração e assistência técnica' },
                     { value: 'beleza', label: 'Beleza e cosméticos' },
+                    { value: 'academias', label: 'Academias e atividades físicas' },
+                    { value: 'cozinhas-industriais', label: 'Cozinhas industriais' },
                     { value: 'construcao', label: 'Construção, toldos e coberturas' },
                   ].map(opt => (
                     <label key={opt.value} className="flex items-center gap-2 text-sm cursor-pointer">

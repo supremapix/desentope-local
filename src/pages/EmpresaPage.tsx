@@ -33,12 +33,13 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
   const isFestas = empresa?.slug === 'salao-de-festas-em-colombo' || empresa?.slug === 'salao-de-festas-em-colombo-colombo-festas';
   const isConsorcio = empresa?.slug === 'consorcio-curitiba-paulo-cesar';
   const isNewProfile = isFestas || isConsorcio;
-  const isInformationalListing = isNewProfile || isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;
+  const isNewDirectoryProfile = empresa?.slug === 'academia-impacto-sitio-cercado-curitiba' || empresa?.slug === 'euroinox-cozinhas-industriais-curitiba';
+  const isInformationalListing = isNewDirectoryProfile || isNewProfile || isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;
   const [formData, setFormData] = useState({ nome: '', telefone: '', problema: '', bairro: '', descricao: '', urgencia: 'normal' });
 
   const bairroSlug = empresa?.bairrosAtendidos[0] || 'centro';
   const coords = getCoordenadasBairro(bairroSlug);
-  const bairroNome = isBeautyStore ? 'Sítio Cercado' : isCentroLondrina ? 'Londrina' : bairroSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const bairroNome = (isBeautyStore || empresa?.tipoServico.includes('academias')) ? 'Sítio Cercado' : isCentroLondrina ? 'Londrina' : bairroSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const cidadeBase = empresa?.cidadeBase || 'Curitiba';
   const estadoBase = empresa?.estadoBase || 'PR';
   const buscaCidade = `/busca?local=${encodeURIComponent(cidadeBase)}`;
@@ -58,7 +59,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
     title: empresa ? (empresa.titleSeo || `${empresa.nome} — ${cidadeBase}/${estadoBase}`).slice(0, 95) : 'Empresa não encontrada',
     description: isInformationalListing ? empresa!.descricao : empresa ? `${empresa.descricao} Atendimento ${empresa.atende24h ? '24h' : 'rápido'} em ${cidadeBase}/${estadoBase}. Nota ${empresa.notaMedia}/5 com ${empresa.totalAvaliacoes} avaliações. Orçamento grátis via WhatsApp.` : '',
     canonical: empresa ? `/empresa/${empresa.slug}` : undefined,
-    ogImage: isNewProfile ? empresa?.fotoCapa : undefined,
+    ogImage: (isNewProfile || isNewDirectoryProfile) ? empresa?.fotoCapa : undefined,
     type: empresa ? 'business.business' : 'website',
     geoPosition: coords,
     // Inovata não tem coordenadas próprias: não publique o fallback de Curitiba.
@@ -195,7 +196,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                   {empresa.slogan && (
                     <p className="text-sm font-medium text-muted-foreground mt-0.5">{empresa.slogan}</p>
                   )}
-                  {!isRoofingListing && !isBeautyStore && <div className="mt-1">
+                  {!isRoofingListing && !isBeautyStore && !isNewDirectoryProfile && <div className="mt-1">
                     <RatingStars nota={empresa.notaMedia} total={empresa.totalAvaliacoes} />
                   </div>}
                   <div className="flex flex-wrap gap-2 mt-2">
@@ -219,6 +220,10 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                           ? 'Salão de festas'
                           : t === 'consorcios'
                           ? 'Consórcios'
+                          : t === 'academias'
+                          ? 'Academias e atividades físicas'
+                          : t === 'cozinhas-industriais'
+                          ? 'Cozinhas industriais'
                           : t === 'grafica'
                           ? 'Gráfica e personalizados'
                           : t === 'madeireira' || t === 'construcao'
@@ -249,6 +254,9 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 )}
                 {isNewProfile && empresa.site && (
                   <a href={empresa.site} className="inline-flex items-center gap-2 min-h-12 px-5 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">{isFestas ? 'Ver o salão e consultar data' : 'Visitar o site do Paulo César'}</a>
+                )}
+                {isNewDirectoryProfile && empresa.site && (
+                  <a href={empresa.site} className="inline-flex items-center gap-2 min-h-12 px-5 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">Visitar site oficial</a>
                 )}
                 {isEngeum && empresa.site && (
                   <a href={empresa.site} className="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">SITE OFICIAL DA ENGEUM</a>
@@ -690,7 +698,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
             </Card>
 
             {/* Contact Form */}
-            {!isNewProfile && !isBeautyStore && empresa.whatsapp && <Card>
+            {!isNewProfile && !isBeautyStore && !isNewDirectoryProfile && empresa.whatsapp && <Card>
               <CardContent className="p-5">
                 <h3 className="font-bold mb-4 flex items-center gap-2"><Send className="h-5 w-5 text-primary" /> Solicitar Orçamento</h3>
                 <form onSubmit={handleWhatsApp} className="space-y-3">
