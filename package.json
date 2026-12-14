@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "tsx scripts/generate-sitemap.ts",
+    "prebuild": "tsx scripts/generate-favicons.ts && tsx scripts/generate-sitemap.ts",
     "build": "vite build && tsx scripts/prerender.ts && tsx scripts/validate-build.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",

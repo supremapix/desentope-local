@@ -18,7 +18,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09 e 2026-12-11).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11 e 2026-12-14).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
@@ -43,6 +43,9 @@ export const sitemapLastmod: Record<string, string> = {
   '/rmc/sao-jose-dos-pinhais': '2026-12-11',
   '/rmc/pinhais': '2026-12-11',
   '/rmc/colombo': '2026-12-11',
+  '/categorias/mudancas/curitiba': '2026-12-14',
+  '/categorias/transportes/curitiba': '2026-12-14',
+  '/categorias/entregas/curitiba': '2026-12-14',
 };
 
 /**

@@ -1,0 +1,15 @@
+{
+  "name": "Serviços no Bairro",
+  "short_name": "Serviços no Bairro",
+  "description": "Diretório de empresas e profissionais de serviços por categoria, cidade e bairro em Curitiba e na Região Metropolitana.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

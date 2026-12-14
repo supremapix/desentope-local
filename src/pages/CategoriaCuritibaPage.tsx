@@ -93,6 +93,15 @@ export default function CategoriaCuritibaPage({ categoriaSlug }: { categoriaSlug
           <ol className="list-decimal pl-6 space-y-4 text-muted-foreground">{hub.checklist.map((item) => <li key={item}>{item}</li>)}</ol>
           <p className="text-sm text-muted-foreground mt-5">Compare propostas com o mesmo escopo. O portal não define preço, prazo, garantia ou condições em nome das empresas.</p>
         </section>
+        <section className="mb-12" aria-labelledby="perto-de-mim-titulo">
+          <h2 id="perto-de-mim-titulo" className="text-2xl font-bold mb-3">{hub.pertoDeMim.titulo}</h2>
+          <p className="text-muted-foreground leading-relaxed mb-5">{hub.pertoDeMim.texto}</p>
+          <nav aria-label={`Bairros de Curitiba relacionados a ${hub.nome.toLowerCase()}`} className="flex flex-wrap gap-3">
+            {hub.pertoDeMim.bairros.map((bairro) => (
+              <Link key={bairro.slug} to={`/curitiba/${bairro.slug}`} className="rounded-lg border bg-card px-4 py-3 text-sm font-medium hover:border-primary">Serviços no {bairro.nome}, em Curitiba</Link>
+            ))}
+          </nav>
+        </section>
         <section className="mb-12" aria-labelledby="faq-titulo">
           <h2 id="faq-titulo" className="text-2xl font-bold mb-5">Perguntas frequentes sobre {hub.nome.toLowerCase()} em Curitiba</h2>
           <div className="space-y-3">{hub.perguntas.map((item) => (
