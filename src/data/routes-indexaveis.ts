@@ -18,7 +18,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11 e 2026-12-14).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14 e 2026-12-16).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
@@ -46,6 +46,11 @@ export const sitemapLastmod: Record<string, string> = {
   '/categorias/mudancas/curitiba': '2026-12-14',
   '/categorias/transportes/curitiba': '2026-12-14',
   '/categorias/entregas/curitiba': '2026-12-14',
+  '/rmc/araucaria': '2026-12-16',
+  '/rmc/fazenda-rio-grande': '2026-12-16',
+  '/rmc/almirante-tamandare': '2026-12-16',
+  '/rmc/campo-largo': '2026-12-16',
+  '/rmc/piraquara': '2026-12-16',
 };
 
 /**
