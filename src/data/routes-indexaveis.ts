@@ -18,7 +18,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14 e 2026-12-16).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16 e 2026-12-18).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
@@ -51,6 +51,10 @@ export const sitemapLastmod: Record<string, string> = {
   '/rmc/almirante-tamandare': '2026-12-16',
   '/rmc/campo-largo': '2026-12-16',
   '/rmc/piraquara': '2026-12-16',
+  '/rmc/campo-magro': '2026-12-18',
+  '/rmc/quatro-barras': '2026-12-18',
+  '/rmc/campina-grande-do-sul': '2026-12-18',
+  '/rmc/mandirituba': '2026-12-18',
 };
 
 /**
