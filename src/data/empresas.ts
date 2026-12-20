@@ -683,7 +683,7 @@ const empresasReais: Empresa[] = [
     descricaoLonga: 'A Borba Refrigeração, localizada na Rua Marte, 942, no bairro Sítio Cercado, em Curitiba, oferece assistência técnica em refrigeração residencial, comercial e equipamentos para cozinhas profissionais. Trabalha com avaliação e reparo de geladeiras, freezers, balcões refrigerados, expositores e outros equipamentos de refrigeração. A empresa também atua na compra e venda de equipamentos e na fabricação sob medida de bancadas, balcões e estruturas em aço inox para restaurantes, lanchonetes, padarias, mercados e cozinhas industriais. Atende Curitiba e Região Metropolitana. Entre em contato pelo WhatsApp (41) 99609-1688.',
     whatsapp: '5541996091688',
     telefone: '(41) 99609-1688',
-    email: 'mborba0304@gmail.com',
+    email: 'info@refrigeracao.casa',
     cnpj: '60.133.574/0001-60',
     endereco: 'Rua Marte, 942 — Sítio Cercado — Curitiba/PR',
     cep: '81910-340',
