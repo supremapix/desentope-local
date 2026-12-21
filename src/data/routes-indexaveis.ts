@@ -18,7 +18,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16 e 2026-12-18).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16, 2026-12-18 e 2026-12-21).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
@@ -55,6 +55,11 @@ export const sitemapLastmod: Record<string, string> = {
   '/rmc/quatro-barras': '2026-12-18',
   '/rmc/campina-grande-do-sul': '2026-12-18',
   '/rmc/mandirituba': '2026-12-18',
+  '/rmc/itaperucu': '2026-12-21',
+  '/rmc/contenda': '2026-12-21',
+  '/rmc/balsa-nova': '2026-12-21',
+  '/rmc/bocaiuva-do-sul': '2026-12-21',
+  '/rmc/rio-branco-do-sul': '2026-12-21',
 };
 
 /**
