@@ -18,7 +18,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16, 2026-12-18 e 2026-12-21).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16, 2026-12-18, 2026-12-21 e 2026-12-23).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
@@ -60,6 +60,11 @@ export const sitemapLastmod: Record<string, string> = {
   '/rmc/balsa-nova': '2026-12-21',
   '/rmc/bocaiuva-do-sul': '2026-12-21',
   '/rmc/rio-branco-do-sul': '2026-12-21',
+  '/rmc/tijucas-do-sul': '2026-12-23',
+  '/rmc/agudos-do-sul': '2026-12-23',
+  '/rmc/quitandinha': '2026-12-23',
+  '/rmc/lapa': '2026-12-23',
+  '/rmc/adrianopolis': '2026-12-23',
 };
 
 /**
