@@ -65,6 +65,11 @@ export const sitemapLastmod: Record<string, string> = {
   '/rmc/quitandinha': '2026-12-23',
   '/rmc/lapa': '2026-12-23',
   '/rmc/adrianopolis': '2026-12-23',
+  '/rmc/pien': '2026-12-25',
+  '/rmc/campo-do-tenente': '2026-12-25',
+  '/rmc/cerro-azul': '2026-12-25',
+  '/rmc/tunas-do-parana': '2026-12-25',
+  '/rmc/doutor-ulysses': '2026-12-25',
 };
 
 /**
