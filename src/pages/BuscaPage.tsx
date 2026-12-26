@@ -177,6 +177,7 @@ const BuscaPage = () => {
                     { value: 'refrigeracao', label: 'Refrigeração e assistência técnica' },
                     { value: 'beleza', label: 'Beleza e cosméticos' },
                     { value: 'academias', label: 'Academias e atividades físicas' },
+                    { value: 'vistorias-veiculares', label: 'Vistorias veiculares e cautelares' },
                     { value: 'cozinhas-industriais', label: 'Cozinhas industriais' },
                     { value: 'construcao', label: 'Construção, toldos e coberturas' },
                   ].map(opt => (

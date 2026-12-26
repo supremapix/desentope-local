@@ -54,6 +54,7 @@ export interface Empresa {
   cnpj?: string;
   endereco?: string;
   site?: string;
+  siteComplementar?: { url: string; label: string };
   youtubeVideoId?: string;
   /** Vídeo hospedado (MP4) exibido no perfil quando não houver vídeo do YouTube. */
   videoUrl?: string;
@@ -68,7 +69,7 @@ export interface Empresa {
   destaque: boolean;
   atende24h: boolean;
   atendeEmergencia: boolean;
-  tipoServico: ('desentupimento' | 'encanamento' | 'motofrete' | 'lavanderia' | 'refrigeracao' | 'construcao' | 'madeireira' | 'assistencia-tecnica' | 'cozinhas-industriais' | 'grafica' | 'religiao' | 'beleza' | 'eventos' | 'consorcios' | 'academias')[];
+  tipoServico: ('desentupimento' | 'encanamento' | 'motofrete' | 'lavanderia' | 'refrigeracao' | 'construcao' | 'madeireira' | 'assistencia-tecnica' | 'cozinhas-industriais' | 'grafica' | 'religiao' | 'beleza' | 'eventos' | 'consorcios' | 'academias' | 'vistorias-veiculares')[];
   servicosOferecidos: string[];
   bairrosAtendidos: string[];
   cidadesAtendidas: string[];

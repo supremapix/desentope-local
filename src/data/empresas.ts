@@ -5,7 +5,7 @@ import { bairrosSaoPauloSlugs, cidadesSaoPauloSlugs, bairrosOsascoSlugs, cidades
 import { bairrosSantaCatarinaSlugs, cidadesSantaCatarinaSlugs } from '@/data/cidades-sc';
 
 // Segmentos que NÃO devem aparecer nas listagens hidráulicas por bairro/cidade
-const SEGMENTOS_NAO_HIDRAULICOS = ['motofrete', 'lavanderia', 'refrigeracao', 'construcao', 'madeireira', 'religiao', 'grafica', 'beleza', 'academias', 'cozinhas-industriais'] as const;
+const SEGMENTOS_NAO_HIDRAULICOS = ['motofrete', 'lavanderia', 'refrigeracao', 'construcao', 'madeireira', 'religiao', 'grafica', 'beleza', 'academias', 'cozinhas-industriais', 'vistorias-veiculares'] as const;
 function isSegmentoHidraulico(emp: Empresa): boolean {
   return !emp.tipoServico.some(t => (SEGMENTOS_NAO_HIDRAULICOS as readonly string[]).includes(t));
 }
@@ -1735,15 +1735,16 @@ const empresasReais: Empresa[] = [
     "titleSeo": "J A J Decorações: drywall e gesso no Pinheirinho, Curitiba",
     "slogan": "Drywall, gesso e sancas de LED no Pinheirinho",
     "fotoCapa": "https://jajdecoracoes.com.br/assets/img/og-1200x630.png",
-    "fotos": [],
+    "fotos": ["https://drywall.jajdecoracoes.com.br/img/og-1200x630.png"],
     "descricao": "Drywall, divisórias, gesso e iluminação embutida no Pinheirinho, Curitiba.",
-    "descricaoLonga": "A J A J Decorações, no Pinheirinho, instala paredes e divisórias de drywall, forros de gesso, sancas com LED e isolamento acústico e térmico. A equipe também avalia fechamentos em Glasroc e placas cimentícias e projetos em Light Steel Frame. Para orçar, envie o bairro, as medidas aproximadas e fotos do ambiente, se tiver.",
+    "descricaoLonga": "A J A J Decorações, no Pinheirinho, instala paredes e divisórias de drywall, forros de gesso, sancas com LED e isolamento acústico e térmico. O novo site especializado reúne guias de drywall, forro, isolamento termoacústico e instalações elétricas por localidade. A equipe também avalia fechamentos em Glasroc e placas cimentícias e projetos em Light Steel Frame. Para orçar, envie o bairro, as medidas aproximadas e fotos do ambiente, se tiver.",
     "whatsapp": "5541999678730",
     "telefone": "(41) 99967-8730",
     "email": "info@jajdecoracoes.com.br",
     "endereco": "Rua Abdias Galdino da Silva, 334 A, Pinheirinho, Curitiba - PR",
     "cep": "81825-236",
     "site": "https://jajdecoracoes.com.br/",
+    "siteComplementar": { "url": "https://drywall.jajdecoracoes.com.br/", "label": "Novo site especializado em drywall e gesso da J A J Decorações" },
     "cidadeBase": "Curitiba",
     "estadoBase": "PR",
     "verificada": false,
@@ -1892,6 +1893,54 @@ const empresasReais: Empresa[] = [
       {
         "pergunta": "Onde fica a Euroinox em Curitiba?",
         "resposta": "O endereço comercial informado no site oficial é Rua Maringá, 673, no Pinheirinho. Confirme antes de se deslocar."
+      }
+    ]
+  },
+  {
+    "slug": "engtrax-vistorias-curitiba",
+    "nome": "ENGTRAX Vistorias | Vistoria veicular e cautelar em Curitiba",
+    "titleSeo": "ENGTRAX Vistorias: vistoria veicular e cautelar em Curitiba",
+    "slogan": "Orientação para compra de veículos usados",
+    "logo": "https://engtrax.com.br/media/engtrax.webp",
+    "fotoCapa": "https://engtrax.com.br/media/engtrax-og-1200x630.jpg",
+    "fotos": [],
+    "descricao": "Consulte a ENGTRAX Vistorias em Curitiba para avaliação cautelar e orientação antes da compra de veículos usados. Atendimento e modalidade sob consulta.",
+    "descricaoLonga": "A ENGTRAX Vistorias orienta compradores e proprietários de veículos em Curitiba sobre vistoria veicular e avaliação cautelar de carros usados. A análise particular pode ajudar a identificar indícios de danos estruturais, inconsistências e histórico do veículo. Informe o bairro, o modelo e o motivo da consulta para confirmar o tipo de vistoria e a disponibilidade. A vistoria cautelar particular não substitui os procedimentos oficiais exigidos pelo Detran-PR.",
+    "whatsapp": "5541988740258",
+    "telefone": "(41) 98874-0258",
+    "email": "info@engtrax.com.br",
+    "site": "https://engtrax.com.br/",
+    "cidadeBase": "Curitiba",
+    "estadoBase": "PR",
+    "verificada": false,
+    "destaque": false,
+    "atende24h": false,
+    "atendeEmergencia": false,
+    "tipoServico": [
+      "vistorias-veiculares"
+    ],
+    "servicosOferecidos": [],
+    "bairrosAtendidos": [],
+    "cidadesAtendidas": [
+      "curitiba"
+    ],
+    "formasPagamento": [],
+    "horarios": [],
+    "avaliacoes": [],
+    "notaMedia": 0,
+    "totalAvaliacoes": 0,
+    "faq": [
+      {
+        "pergunta": "Como agendar uma vistoria em Curitiba?",
+        "resposta": "Fale com a ENGTRAX pelo WhatsApp (41) 98874-0258, informe o bairro e o motivo da vistoria. Confirme local, horário e disponibilidade diretamente com a equipe."
+      },
+      {
+        "pergunta": "A vistoria cautelar particular substitui a vistoria exigida pelo Detran-PR?",
+        "resposta": "Não. Para exigências oficiais, confirme com o Detran-PR o procedimento e o tipo de vistoria aceito."
+      },
+      {
+        "pergunta": "A ENGTRAX atende outras cidades?",
+        "resposta": "Consulte a equipe para confirmar cobertura e disponibilidade no endereço do veículo."
       }
     ]
   },
