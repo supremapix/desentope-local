@@ -22,6 +22,8 @@ export interface SitemapEntry {
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
+  '/empresa/jaj-decoracoes-drywall-curitiba': '2026-12-26',
+  '/empresa/engtrax-vistorias-curitiba': '2026-12-26',
   '/': '2026-12-05',
   '/servicos/desentupimento-vaso-sanitario': '2026-12-05',
   '/servicos/camera-inspecao-esgoto': '2026-12-05',

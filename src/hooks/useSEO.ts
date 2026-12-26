@@ -212,6 +212,7 @@ const TIPO_LOCALBUSINESS: Record<string, string> = {
   lavanderia: 'DryCleaningOrLaundry',
   refrigeracao: 'HVACBusiness',
   construcao: 'HomeAndConstructionBusiness',
+  'vistorias-veiculares': 'AutomotiveBusiness',
   madeireira: 'HomeAndConstructionBusiness',
   beleza: 'Store',
 };
@@ -240,6 +241,7 @@ export function buildLocalBusinessSchema(empresa: {
   logo?: string;
   fotoCapa?: string;
   site?: string;
+  siteComplementar?: { url: string; label: string };
   endereco?: string;
   cnpj?: string;
   cidadeBase?: string;
@@ -315,6 +317,7 @@ export function buildLocalBusinessSchema(empresa: {
   const uf = empresa.estadoBase || 'PR';
   const sameAs = [
     empresa.site,
+    empresa.siteComplementar?.url,
     empresa.googleMapsUrl,
     empresa.whatsapp ? `https://wa.me/${empresa.whatsapp}` : undefined,
   ].filter(Boolean) as string[];

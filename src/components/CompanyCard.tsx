@@ -21,6 +21,7 @@ const categorias: Record<Empresa['tipoServico'][number], string> = {
   'assistencia-tecnica': 'Assistência técnica',
   'cozinhas-industriais': 'Cozinhas industriais',
   academias: 'Academias e atividades físicas',
+  'vistorias-veiculares': 'Vistorias veiculares e cautelares',
 };
 
 interface CompanyCardProps {
@@ -84,7 +85,7 @@ export function CompanyCard({ empresa }: CompanyCardProps) {
               </div>
             </div>
 
-            {(!empresa.tipoServico.some(t => ['beleza', 'academias', 'cozinhas-industriais'].includes(t)) || empresa.totalAvaliacoes > 0) && <div className="mt-1">
+            {(!empresa.tipoServico.some(t => ['beleza', 'academias', 'cozinhas-industriais', 'vistorias-veiculares'].includes(t) || empresa.slug === 'jaj-decoracoes-drywall-curitiba') || empresa.totalAvaliacoes > 0) && <div className="mt-1">
               <RatingStars nota={empresa.notaMedia} total={empresa.totalAvaliacoes} />
             </div>}
 

@@ -33,7 +33,9 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
   const isFestas = empresa?.slug === 'salao-de-festas-em-colombo' || empresa?.slug === 'salao-de-festas-em-colombo-colombo-festas';
   const isConsorcio = empresa?.slug === 'consorcio-curitiba-paulo-cesar';
   const isNewProfile = isFestas || isConsorcio;
-  const isNewDirectoryProfile = empresa?.slug === 'academia-impacto-sitio-cercado-curitiba' || empresa?.slug === 'euroinox-cozinhas-industriais-curitiba';
+  const isEngtrax = empresa?.slug === 'engtrax-vistorias-curitiba';
+  const isJaj = empresa?.slug === 'jaj-decoracoes-drywall-curitiba';
+  const isNewDirectoryProfile = empresa?.slug === 'academia-impacto-sitio-cercado-curitiba' || empresa?.slug === 'euroinox-cozinhas-industriais-curitiba' || isEngtrax || isJaj;
   const isInformationalListing = isNewDirectoryProfile || isNewProfile || isEngeum || isRoofingListing || isGrafica || isCwbGrafica || isCentroLondrina || isBeautyStore;
   const [formData, setFormData] = useState({ nome: '', telefone: '', problema: '', bairro: '', descricao: '', urgencia: 'normal' });
 
@@ -222,6 +224,8 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                           ? 'Consórcios'
                           : t === 'academias'
                           ? 'Academias e atividades físicas'
+                          : t === 'vistorias-veiculares'
+                          ? 'Vistorias veiculares e cautelares'
                           : t === 'cozinhas-industriais'
                           ? 'Cozinhas industriais'
                           : t === 'grafica'
@@ -257,6 +261,9 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 )}
                 {isNewDirectoryProfile && empresa.site && (
                   <a href={empresa.site} className="inline-flex items-center gap-2 min-h-12 px-5 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">Visitar site oficial</a>
+                )}
+                {empresa.siteComplementar && (
+                  <a href={empresa.siteComplementar.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-12 px-5 rounded-lg border-2 border-primary text-primary font-bold hover:bg-muted">{empresa.siteComplementar.label}</a>
                 )}
                 {isEngeum && empresa.site && (
                   <a href={empresa.site} className="inline-flex items-center gap-2 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-bold hover:opacity-90">SITE OFICIAL DA ENGEUM</a>
@@ -401,6 +408,9 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                       🌐 {empresa.site}
                     </a>
                   </div>
+                )}
+                {empresa.siteComplementar && (
+                  <div className="mt-2"><a href={empresa.siteComplementar.url} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline font-medium">{empresa.siteComplementar.label}</a></div>
                 )}
                 {empresa.slug === "imperio-da-beleza-sitio-cercado" && (
                   <div className="mt-2">
@@ -622,7 +632,7 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                   <Clock className="h-4 w-4 mt-0.5 text-muted-foreground" />
                   <div>
                     <div className="font-medium text-sm">Horário</div>
-                    {(isEngeum || (isRoofingListing && !empresa.horarios.length)) && <p className="text-sm text-muted-foreground">Consulte os horários diretamente com a empresa.</p>}
+                    {(isEngeum || ((isRoofingListing || isEngtrax || isJaj) && !empresa.horarios.length)) && <p className="text-sm text-muted-foreground">Consulte os horários diretamente com a empresa.</p>}
                     {empresa.horarios.map((h, i) => (
                       <div key={i} className="text-xs text-muted-foreground">
                         {h.dia}: {h.fechado ? 'Fechado' : `${h.abertura} - ${h.fechamento}`}
@@ -633,8 +643,8 @@ const EmpresaPage = ({ slugOverride }: EmpresaPageProps = {}) => {
                 <div className="flex items-start gap-2">
                   <MapPin className="h-4 w-4 mt-0.5 text-muted-foreground" />
                   <div>
-                    <div className="font-medium text-sm">{isRoofingListing ? "Área de atendimento" : "Bairros Atendidos"}</div>
-                    {isRoofingListing && <p className="text-xs text-muted-foreground">Curitiba e região. Confirme disponibilidade no seu endereço.</p>}
+                    <div className="font-medium text-sm">{isRoofingListing || isEngtrax ? "Área de atendimento" : "Bairros Atendidos"}</div>
+                    {(isRoofingListing || isEngtrax) && <p className="text-xs text-muted-foreground">Curitiba e região. Confirme disponibilidade no seu endereço.</p>}
                     <div className="flex flex-wrap gap-1 mt-1">
                       {empresa.bairrosAtendidos.map(b => {
                         const rotulo = b.replace(/^sc-/, '').replace(/^osasco-(vz-)?/, '').replace(/^sp-/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
