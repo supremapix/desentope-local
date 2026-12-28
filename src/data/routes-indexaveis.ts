@@ -18,12 +18,18 @@ export interface SitemapEntry {
 }
 
 /**
- * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16, 2026-12-18, 2026-12-21 e 2026-12-23).
+ * Última atualização das páginas trabalhadas na rotina de SEO (2026-12-05, 2026-12-07, 2026-12-09, 2026-12-11, 2026-12-14, 2026-12-16, 2026-12-18, 2026-12-21, 2026-12-23, 2026-12-25 e 2026-12-28).
  * O gerador emite <lastmod> só para os caminhos listados aqui.
  */
 export const sitemapLastmod: Record<string, string> = {
   '/empresa/jaj-decoracoes-drywall-curitiba': '2026-12-26',
   '/empresa/engtrax-vistorias-curitiba': '2026-12-26',
+  '/blog': '2026-12-28',
+  '/blog/quanto-custa-desentupimento-curitiba': '2026-12-28',
+  '/blog/como-desentupir-vaso-sanitario': '2026-12-28',
+  '/blog/esgoto-voltando-pelo-ralo': '2026-12-28',
+  '/blog/como-encontrar-vazamento-de-agua': '2026-12-28',
+  '/blog/limpeza-caixa-de-gordura': '2026-12-28',
   '/': '2026-12-05',
   '/servicos/desentupimento-vaso-sanitario': '2026-12-05',
   '/servicos/camera-inspecao-esgoto': '2026-12-05',

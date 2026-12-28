@@ -88,7 +88,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Tabela de preços de desentupimento em Curitiba e RMC em 2026: vaso, pia, ralo, esgoto, caixa de gordura e hidrojateamento. O que encarece o serviço.',
     respostaDireta:
       'Em Curitiba, um desentupimento simples de vaso ou pia custa entre R$ 150 e R$ 350. Esgoto residencial fica entre R$ 200 e R$ 600, caixa de gordura entre R$ 150 e R$ 400 e hidrojateamento entre R$ 300 e R$ 800. Atendimento noturno e de fim de semana costuma somar 30% a 50%.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-28',
     leituraMin: 7,
     secoes: [
       {
@@ -138,6 +138,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Registre o protocolo do chamado. Se a desentupidora identificar que a obstrução está na rede pública, você não deve pagar pelo desentupimento — apenas pela visita de diagnóstico, quando combinada.',
         ],
       },
+      {
+        h2: 'Onde encontrar desentupidora perto de você em Curitiba e na RMC',
+        paragrafos: [
+          'Com a faixa de preço em mãos, o passo seguinte é comparar empresas que atendam o seu endereço. No Serviços no Bairro, as páginas de bairro de Curitiba — como as do Centro, no Batel, no Água Verde, no Portão e no Pinheirinho — e os hubs das cidades da Região Metropolitana reúnem os serviços de desentupimento disponíveis para consulta, com os canais de contato de cada empresa.',
+          'Use a tabela deste guia como referência na conversa: informe o ponto entupido, o tipo de imóvel e o bairro, peça o valor fechado por serviço e confirme por escrito o que está incluso, a garantia e se o material entra no preço. É essa comparação, e não o menor preço anunciado, que evita a surpresa depois que o equipamento já está montado no local.',
+        ],
+      },
     ],
     faq: [
       {
@@ -160,6 +167,11 @@ export const blogArtigos: BlogArtigo[] = [
         resposta:
           'Entupimento causado pelo uso (gordura, cabelo, objetos) é do inquilino. Problema estrutural, como tubulação colapsada ou raízes, é responsabilidade do proprietário.',
       },
+      {
+        pergunta: 'Como comparar orçamentos de desentupidora em Curitiba?',
+        resposta:
+          'Peça o valor fechado por serviço usando a tabela deste guia como referência, informe o ponto entupido e o seu bairro, e confirme por escrito o que está incluso, o prazo de garantia, se há taxa de visita e se ela é abatida quando o serviço é aprovado.',
+      },
     ],
     servicos: ['desentupimento-vaso-sanitario', 'desentupimento-esgoto-residencial', 'hidrojateamento', 'desentupimento-caixa-gordura'],
   },
@@ -172,7 +184,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Passo a passo para desentupir vaso sanitário em casa: métodos que funcionam, o que nunca usar, sinais de entupimento no ramal e quando chamar desentupidora.',
     respostaDireta:
       'Para desentupir um vaso sanitário, use um desentupidor de borracha com bombeamento firme por 20 a 30 segundos, ou despeje 3 litros de água quente (não fervente) com detergente e aguarde 15 minutos. Nunca use soda cáustica: ela superaquece, danifica a louça e agrava obstruções sólidas.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-28',
     leituraMin: 6,
     secoes: [
       {
@@ -210,6 +222,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Em prédios de Curitiba com prumada única, o serviço precisa ser feito pela coluna coletiva, com aviso aos moradores — desentupir só o apartamento resolve por poucos dias.',
         ],
       },
+      {
+        h2: 'Quando chamar uma desentupidora no seu bairro em Curitiba',
+        paragrafos: [
+          'Se os métodos seguros deste guia não resolveram, ou se a água retorna também por ralos e pela máquina de lavar, o problema provavelmente está no ramal comum de esgoto — e insistir no vaso só perde tempo. É o momento de chamar uma desentupidora que atenda o seu bairro em Curitiba ou a sua cidade na Região Metropolitana.',
+          'No Serviços no Bairro, o serviço de desentupimento de vaso sanitário e as páginas de bairro ajudam a encontrar empresas para comparar. Ao pedir o orçamento, descreva o que já foi tentado, se o imóvel é casa ou apartamento e se há caixa de inspeção acessível: em prédios, o síndico deve ser avisado quando houver suspeita de obstrução na prumada coletiva.',
+        ],
+      },
     ],
     faq: [
       {
@@ -232,6 +251,11 @@ export const blogArtigos: BlogArtigo[] = [
         resposta:
           'Um desentupimento de vaso feito por profissional leva em média 30 a 60 minutos, incluindo teste de escoamento após a limpeza.',
       },
+      {
+        pergunta: 'O entupimento do vaso em prédio é responsabilidade de quem?',
+        resposta:
+          'Se a obstrução está no ramal interno do apartamento, o custo é do morador. Se está na prumada coletiva ou em área comum do prédio, a responsabilidade é do condomínio — por isso vale avisar o síndico quando outros pontos do imóvel também apresentam retorno.',
+      },
     ],
     servicos: ['desentupimento-vaso-sanitario', 'desentupimento-ralo', 'emergencia-24h', 'camera-inspecao-esgoto'],
   },
@@ -244,7 +268,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Por que o esgoto volta pelo ralo do banheiro ou da área de serviço, como saber se o problema é seu ou da rede pública e o que fazer imediatamente.',
     respostaDireta:
       'Esgoto voltando pelo ralo indica que o ramal coletivo está obstruído ou sobrecarregado. As causas mais comuns são gordura acumulada, raízes de árvore, tubulação colapsada e refluxo da rede pública em dias de chuva forte. Feche o uso de água e chame desentupidora com hidrojato para inspeção do ramal.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-28',
     leituraMin: 6,
     secoes: [
       {
@@ -281,6 +305,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Em condomínios, registre a ocorrência em ata: refluxo recorrente em prumada coletiva é manutenção predial e não pode ser cobrado individualmente de um morador.',
         ],
       },
+      {
+        h2: 'Como encontrar ajuda para refluxo de esgoto em Curitiba e na RMC',
+        paragrafos: [
+          'Refluxo que volta depois de um desentupimento simples costuma ter causa estrutural — raiz na tubulação, trecho colapsado ou gordura acumulada no ramal. Nesses casos, comparar só pelo menor preço sai caro: o atendimento certo combina desentupimento de esgoto residencial, hidrojateamento e, quando a causa não está clara, câmera de inspeção para localizar o defeito antes de orçar o reparo.',
+          'No Serviços no Bairro, esses serviços estão reunidos nas páginas de serviços do portal e nas páginas de bairro de Curitiba e das cidades da Região Metropolitana. Ao pedir o orçamento, descreva os sintomas com detalhe — quais ralos retornam, desde quando e se vizinhos têm o mesmo problema — porque é essa descrição que separa o reparo definitivo de mais um paliativo.',
+        ],
+      },
     ],
     faq: [
       {
@@ -298,6 +329,11 @@ export const blogArtigos: BlogArtigo[] = [
         resposta:
           'O hidrojato corta e remove a raiz temporariamente. Se a fissura no tubo permanece, a raiz volta em alguns meses; a solução definitiva é a troca do trecho.',
       },
+      {
+        pergunta: 'É normal o esgoto voltar toda semana depois do desentupimento?',
+        resposta:
+          'Não. Refluxo recorrente indica causa estrutural ainda não tratada, como raiz na tubulação, trecho colapsado ou acúmulo de gordura no ramal. A câmera de inspeção localiza o defeito e evita repetir desentupimentos paliativos.',
+      },
     ],
     servicos: ['desentupimento-esgoto-residencial', 'hidrojateamento', 'camera-inspecao-esgoto', 'troca-tubulacao'],
   },
@@ -310,7 +346,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Teste do hidrômetro, sinais de vazamento em parede e piso, custo de caça-vazamento em Curitiba e quando o reparo é responsabilidade da Sanepar.',
     respostaDireta:
       'Para descobrir um vazamento escondido, feche todas as torneiras e aparelhos, anote a leitura do hidrômetro e confira depois de 2 horas. Se o número mudou, há vazamento na instalação. Manchas de umidade, piso quente e som contínuo de água confirmam o ponto aproximado.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-28',
     leituraMin: 6,
     secoes: [
       {
@@ -356,6 +392,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Aumento sazonal de uso: piscina, lavagens, mais moradores no imóvel.',
         ],
       },
+      {
+        h2: 'Como encontrar encanador e caça-vazamento perto de você em Curitiba',
+        paragrafos: [
+          'Confirmado o vazamento no teste do hidrômetro, a localização não destrutiva com geofone e termografia evita quebrar a casa inteira atrás do ponto exato. No Serviços no Bairro, os serviços de conserto de vazamento e de encanador residencial e as páginas de bairro de Curitiba e das cidades da Região Metropolitana reúnem empresas para você comparar.',
+          'Ao pedir o orçamento, informe o resultado do teste do hidrômetro, onde os sinais apareceram — mancha, mofo, piso estufado ou só a conta alta — e se o vazamento parece ser de água fria, quente ou esgoto. Com essas informações, a empresa já estima se precisa levar equipamento de localização e se o reparo pode ser feito na mesma visita.',
+        ],
+      },
     ],
     faq: [
       {
@@ -377,6 +420,11 @@ export const blogArtigos: BlogArtigo[] = [
         pergunta: 'Vazamento pode aparecer só na conta e não na parede?',
         resposta:
           'Sim. Vazamentos enterrados sob o piso ou no jardim podem escoar direto para o solo por meses sem deixar mancha visível.',
+      },
+      {
+        pergunta: 'O que informar ao pedir orçamento de caça-vazamento em Curitiba?',
+        resposta:
+          'Informe o resultado do teste do hidrômetro, os locais com sinais (mancha, mofo ou conta alta sem mancha visível) e se o imóvel é casa ou apartamento. A localização não destrutiva em Curitiba custa entre R$ 250 e R$ 600, geralmente com laudo, e o reparo é cobrado à parte.',
       },
     ],
     servicos: ['conserto-vazamento', 'encanador-residencial', 'troca-tubulacao', 'instalacao-hidraulica'],
@@ -462,7 +510,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Frequência ideal de limpeza da caixa de gordura em casas, prédios e restaurantes de Curitiba, preços praticados e como evitar entupimento na cozinha.',
     respostaDireta:
       'A caixa de gordura residencial deve ser limpa a cada 6 meses; prédios e cozinhas comerciais precisam de limpeza mensal ou quinzenal. Em Curitiba, o serviço custa de R$ 150 a R$ 400 em residências e de R$ 300 a R$ 1.200 em estabelecimentos comerciais, conforme o volume da caixa.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-28',
     leituraMin: 6,
     secoes: [
       {
@@ -508,6 +556,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Faça a limpeza preventiva na data programada, e não quando o problema aparecer.',
         ],
       },
+      {
+        h2: 'Limpeza programada para casas, prédios e restaurantes em Curitiba',
+        paragrafos: [
+          'A limpeza da caixa de gordura rende mais quando vira rotina, e não emergência: casas seguem o calendário semestral, prédios o trimestral e restaurantes e cozinhas comerciais o quinzenal ou mensal, conforme o volume de produção. Programar a data com a mesma empresa facilita acompanhar o histórico da caixa e perceber quando o intervalo precisa encurtar.',
+          'No Serviços no Bairro, o serviço de desentupimento de caixa de gordura e as páginas de bairro de Curitiba e das cidades da Região Metropolitana reúnem empresas que fazem a limpeza com destinação correta do resíduo. Ao contratar, confirme se a coleta e a destinação estão inclusas no valor e peça o registro da data para montar o calendário seguinte do imóvel ou do condomínio.',
+        ],
+      },
     ],
     faq: [
       {
@@ -524,6 +579,11 @@ export const blogArtigos: BlogArtigo[] = [
         pergunta: 'Posso limpar a caixa de gordura sozinho?',
         resposta:
           'Em residências pequenas é possível, com luvas e máscara, mas o resíduo não pode ir para o lixo comum nem para a rede de esgoto. Empresas licenciadas fazem a destinação correta.',
+      },
+      {
+        pergunta: 'Quem paga a limpeza da caixa de gordura em imóvel alugado?',
+        resposta:
+          'A limpeza de rotina, ligada ao uso do imóvel, costuma ser do inquilino ou do comércio que ocupa o local. Problemas estruturais da caixa — trinca, tampa danificada ou dimensionamento errado — são responsabilidade do proprietário.',
       },
     ],
     servicos: ['desentupimento-caixa-gordura', 'desentupimento-pia-cozinha', 'hidrojateamento', 'encanador-comercial'],
