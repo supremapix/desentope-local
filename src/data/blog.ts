@@ -438,7 +438,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Ferro galvanizado, manilha cerâmica e PVC antigo: sinais de que a tubulação precisa ser trocada, custo por metro em Curitiba e como planejar a obra.',
     respostaDireta:
       'A tubulação precisa ser trocada quando há água amarelada, pressão caindo ano após ano, vazamentos repetidos no mesmo trecho ou laudo de câmera mostrando tubo colapsado. Instalações de ferro galvanizado com mais de 30 anos e manilhas cerâmicas já estão além da vida útil e tendem a falhar em sequência.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-30',
     leituraMin: 7,
     secoes: [
       {
@@ -481,6 +481,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Antes de fechar as paredes, exija teste de estanqueidade com bomba a 1,5 vez a pressão de serviço por no mínimo uma hora, e fotografe todo o traçado. Esse registro vale ouro em qualquer manutenção futura.',
         ],
       },
+      {
+        h2: 'Onde encontrar encanador para trocar a tubulação em Curitiba e na RMC',
+        paragrafos: [
+          'Confirmada a necessidade da troca, o passo seguinte é comparar encanadores e empresas de instalação hidráulica que atendam o seu endereço. No Serviços no Bairro, o serviço de troca de tubulação e as páginas de bairro de Curitiba — como as do Centro, no Batel, no Água Verde, no Portão e no Pinheirinho — e os hubs das cidades da Região Metropolitana reúnem os profissionais disponíveis para consulta, com os canais de contato de cada um.',
+          'Ao pedir o orçamento, informe o material atual da instalação, a metragem aproximada do trecho e se há reforma em andamento no imóvel. Peça a proposta discriminando material, mão de obra e recomposição civil, e combine antes da obra o teste de estanqueidade e o registro fotográfico do traçado novo — é essa comparação completa, e não só o menor valor, que define a melhor contratação.',
+        ],
+      },
     ],
     faq: [
       {
@@ -497,6 +504,11 @@ export const blogArtigos: BlogArtigo[] = [
         pergunta: 'Dá para trocar tubulação sem quebrar tudo?',
         resposta:
           'Em muitos casos sim: técnicas de redistribuição por forro, rodapé técnico ou tubo dentro de tubo reduzem bastante a demolição, embora nem sempre substituam a troca convencional.',
+      },
+      {
+        pergunta: 'Como pedir orçamento de troca de tubulação em Curitiba?',
+        resposta:
+          'Informe o material atual da instalação, a metragem aproximada do trecho e o seu bairro, e peça o orçamento discriminando material, mão de obra e recomposição civil. Combine também o teste de estanqueidade antes de fechar as paredes e o registro fotográfico do traçado novo.',
       },
     ],
     servicos: ['troca-tubulacao', 'instalacao-hidraulica', 'conserto-vazamento', 'camera-inspecao-esgoto'],
@@ -597,7 +609,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Calendário de manutenção hidráulica para condomínios de Curitiba: caixa d’água, prumadas, caixa de gordura, bombas e rede de esgoto, com periodicidade e custos.',
     respostaDireta:
       'Um condomínio deve limpar a caixa d’água a cada 6 meses, a caixa de gordura a cada 2 a 3 meses, inspecionar prumadas anualmente e fazer hidrojateamento preventivo da rede coletora a cada 12 a 24 meses. Esse calendário reduz em até 70% os chamados de emergência por entupimento.',
-    atualizadoEm: '2026-08-01',
+    atualizadoEm: '2026-12-30',
     leituraMin: 7,
     secoes: [
       {
@@ -641,6 +653,13 @@ export const blogArtigos: BlogArtigo[] = [
           'Em qualquer formato, exija ART ou documento de responsabilidade técnica para serviços que envolvam intervenção em rede coletiva, e confirme se a empresa possui destinação licenciada dos resíduos.',
         ],
       },
+      {
+        h2: 'Como montar o calendário de manutenção do seu condomínio em Curitiba',
+        paragrafos: [
+          'Com o calendário deste guia em mãos, o síndico consegue transformar a manutenção hidráulica em rotina: caixa d’água semestral, caixa de gordura a cada 2 a 3 meses, prumadas inspecionadas uma vez por ano e hidrojateamento preventivo da rede coletora a cada 12 a 24 meses. O que muda de um condomínio para outro é o porte do prédio e o histórico de emergências — e é esse histórico que define se vale contrato programado ou chamado avulso agendado.',
+          'No Serviços no Bairro, as páginas de bairro de Curitiba e os hubs das cidades da Região Metropolitana reúnem empresas de serviços hidráulicos e de manutenção para consulta do síndico e da administradora, com os canais de contato de cada uma. Ao contratar, confirme a emissão de laudo e nota fiscal de cada manutenção e registre tudo no livro de ocorrências do condomínio: é esse dossiê que vale em vistoria de seguro e em assembleia.',
+        ],
+      },
     ],
     faq: [
       {
@@ -658,6 +677,11 @@ export const blogArtigos: BlogArtigo[] = [
         resposta:
           'Se a obstrução está na prumada ou em área comum, o custo é do condomínio. Se está no ramal interno da unidade, é do morador.',
       },
+      {
+        pergunta: 'Onde encontrar empresa de manutenção hidráulica predial em Curitiba?',
+        resposta:
+          'Nas páginas de bairro de Curitiba e nos hubs das cidades da Região Metropolitana do Serviços no Bairro, que reúnem empresas de serviços hidráulicos e de manutenção com os canais de contato de cada uma. Para serviços em rede coletiva, confirme a emissão de laudo, nota fiscal e documento de responsabilidade técnica.',
+      },
     ],
     servicos: ['hidrojateamento', 'camera-inspecao-esgoto', 'desentupimento-esgoto-comercial', 'instalacao-caixa-dagua'],
   },
@@ -670,7 +694,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Como funciona a vídeo inspeção de tubulação: equipamento, etapas, o que a imagem revela, quanto custa em Curitiba e quando vale a pena inspecionar antes de quebrar.',
     respostaDireta:
       'A câmera de inspeção é uma sonda de vídeo em haste flexível introduzida na tubulação por um ponto de acesso já existente. Ela percorre o cano gravando o interior em alta definição e um transmissor marca na superfície a posição e a profundidade do defeito, permitindo diagnóstico completo sem quebrar piso ou parede.',
-    atualizadoEm: '2026-08-04',
+    atualizadoEm: '2026-12-30',
     leituraMin: 8,
     secoes: [
       {
@@ -724,12 +748,20 @@ export const blogArtigos: BlogArtigo[] = [
           'Discussão com construtora, seguradora ou vizinho sobre origem do dano.',
         ],
       },
+      {
+        h2: 'Onde contratar vídeo inspeção de esgoto em Curitiba e na RMC',
+        paragrafos: [
+          'Definida a necessidade da inspeção, o passo seguinte é encontrar quem faça o serviço perto do imóvel. No Serviços no Bairro, o serviço de câmera de inspeção de esgoto e as páginas de bairro de Curitiba — como as do Centro, no Batel, no Água Verde, no Portão e no Pinheirinho — e os hubs das cidades da Região Metropolitana reúnem as empresas que trabalham com vídeo inspeção, com os canais de contato de cada uma.',
+          'Ao pedir o orçamento, informe o ponto de acesso disponível (caixa de inspeção, ralo ou tubo de queda), a metragem estimada do ramal e o motivo da inspeção. Confirme que a entrega inclui o arquivo de vídeo completo e o relatório técnico com metragem e recomendação — é esse material que permite orçar o reparo no ponto exato, sem quebra exploratória.',
+        ],
+      },
     ],
     faq: [
       { pergunta: 'A inspeção resolve o entupimento?', resposta: 'Não. Ela diagnostica. A desobstrução é feita depois por hidrojateamento, rotosonda ou reparo localizado, conforme o defeito encontrado.' },
       { pergunta: 'Precisa quebrar alguma coisa?', resposta: 'Não. O acesso é feito por caixas, ralos e tubos já existentes. A quebra, se necessária, ocorre só no ponto marcado pela sonda.' },
       { pergunta: 'Qual o alcance da câmera?', resposta: 'De 30 a 60 metros em equipamentos de haste e mais de 100 metros em sistemas robotizados com carretel motorizado.' },
       { pergunta: 'Recebo o vídeo?', resposta: 'Sim. Peça o arquivo digital completo, e não apenas capturas de tela, além do relatório com metragem e recomendação.' },
+      { pergunta: 'Como contratar vídeo inspeção de esgoto perto de mim em Curitiba?', resposta: 'Consulte o serviço de câmera de inspeção de esgoto e a página do seu bairro no Serviços no Bairro, informe o ponto de acesso e a metragem estimada do ramal e confirme que a entrega inclui o vídeo completo e o relatório técnico com a localização do defeito.' },
     ],
     servicos: ['camera-inspecao-esgoto', 'hidrojateamento', 'desentupimento-esgoto-residencial'],
   },
@@ -742,7 +774,7 @@ export const blogArtigos: BlogArtigo[] = [
       'Diferença entre vídeo inspeção e hidrojateamento: um diagnostica, o outro trata. Veja quando contratar cada um, quanto custa em Curitiba e quando fazer os dois juntos.',
     respostaDireta:
       'Vídeo inspeção e hidrojateamento não competem: um diagnostica e o outro trata. A câmera mostra o que existe dentro do cano; o jato de água a alta pressão remove gordura e incrustação. Em entupimento recorrente, o caminho mais econômico costuma ser inspecionar, jatear e reinspecionar para confirmar o resultado.',
-    atualizadoEm: '2026-08-04',
+    atualizadoEm: '2026-12-30',
     leituraMin: 7,
     secoes: [
       {
@@ -790,11 +822,19 @@ export const blogArtigos: BlogArtigo[] = [
           'Definir um plano preventivo com base no que foi encontrado.',
         ],
       },
+      {
+        h2: 'Onde contratar vídeo inspeção e hidrojateamento em Curitiba e na RMC',
+        paragrafos: [
+          'Com a decisão tomada — inspecionar, jatear ou fazer os dois —, o passo seguinte é comparar empresas que atendam o seu endereço. No Serviços no Bairro, os serviços de câmera de inspeção de esgoto e de hidrojateamento e as páginas de bairro de Curitiba e das cidades da Região Metropolitana reúnem as empresas disponíveis para consulta, com os canais de contato de cada uma.',
+          'Peça o pacote combinado quando o caso for recorrente: muitas empresas abatem o valor da inspeção quando o hidrojateamento é contratado na sequência, e a reinspeção após a limpeza comprova o resultado. Informe o sintoma, há quanto tempo ele se repete e o seu bairro, e confirme por escrito o que está incluso no valor antes de autorizar o serviço.',
+        ],
+      },
     ],
     faq: [
       { pergunta: 'Hidrojateamento pode danificar tubo antigo?', resposta: 'Pode, se a pressão for incompatível com manilha de barro ou cimento amianto já deteriorado. Por isso a inspeção prévia importa: ela revela o material e o estado do tubo.' },
       { pergunta: 'Dá para fazer só a inspeção?', resposta: 'Dá, e é comum antes de compra de imóvel, reforma ou laudo. O relatório vale por si só como documento técnico.' },
       { pergunta: 'A inspeção depois do jateamento é necessária?', resposta: 'É a melhor forma de comprovar que o serviço entregou o resultado prometido e que não há dano estrutural escondido sob a incrustação.' },
+      { pergunta: 'Vale a pena contratar o pacote de inspeção com hidrojateamento?', resposta: 'Em entupimento recorrente, sim: o pacote combinado custa em média de R$ 600 a R$ 1.500 em Curitiba, e muitas empresas abatem o valor da inspeção quando o hidrojateamento é contratado na sequência. A reinspeção final comprova que a causa foi resolvida, e não só o sintoma.' },
     ],
     servicos: ['hidrojateamento', 'camera-inspecao-esgoto', 'desentupimento-caixa-gordura'],
   },

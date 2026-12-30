@@ -88,6 +88,7 @@ export function Footer() {
             <ul className="space-y-3 text-[17px] text-[#F3EEE4]/80">
               <li><Link to="/quem-somos" className="hover:text-white transition-colors">Quem Somos</Link></li>
               <li><Link to="/faq" className="hover:text-white transition-colors">Perguntas Frequentes</Link></li>
+              <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
               <li><Link to="/anuncie-aqui" className="hover:text-white transition-colors">Anunciar Empresa</Link></li>
               <li><Link to="/contato" className="hover:text-white transition-colors">Fale Conosco</Link></li>
             </ul>

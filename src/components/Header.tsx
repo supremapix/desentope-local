@@ -71,6 +71,12 @@ export function Header() {
             Buscar Serviços
           </Link>
           <Link
+            to="/blog"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Blog
+          </Link>
+          <Link
             to="/faq"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
@@ -124,6 +130,13 @@ export function Header() {
           className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-muted transition-colors"
         >
           Buscar Serviços
+        </Link>
+        <Link
+          to="/blog"
+          onClick={closeMenu}
+          className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-muted transition-colors"
+        >
+          Blog
         </Link>
         <Link
           to="/faq"
