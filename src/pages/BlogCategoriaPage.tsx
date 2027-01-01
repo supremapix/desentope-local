@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowRight, Clock } from 'lucide-react';
-import { useSEO, buildBreadcrumbSchema } from '@/hooks/useSEO';
+import { useSEO, buildBreadcrumbSchema, buildFAQSchema } from '@/hooks/useSEO';
 import { blogCategorias, getArtigosPorCategoria, getCategoriaBySlug } from '@/data/blog';
 import { RelatedLinks } from '@/components/RelatedLinks';
 
@@ -20,6 +20,7 @@ const BlogCategoriaPage = () => {
             { name: 'Blog', url: '/blog' },
             { name: categoria.nome, url: `/blog/categoria/${categoria.slug}` },
           ]),
+          ...(categoria.faq ? [buildFAQSchema(categoria.faq)] : []),
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
@@ -80,6 +81,31 @@ const BlogCategoriaPage = () => {
           ))}
         </ul>
       </section>
+
+      {categoria.guiaPertoDeMim && (
+        <section className="mb-10 max-w-3xl">
+          <h2 className="text-2xl font-bold mb-4">{categoria.guiaPertoDeMim.h2}</h2>
+          {categoria.guiaPertoDeMim.paragrafos?.map((p) => (
+            <p key={p.slice(0, 40)} className="text-muted-foreground leading-relaxed mb-4">
+              {p}
+            </p>
+          ))}
+        </section>
+      )}
+
+      {categoria.faq && (
+        <section aria-labelledby="faq-categoria" className="mb-14 max-w-3xl">
+          <h2 id="faq-categoria" className="text-2xl font-bold mb-4">Perguntas frequentes</h2>
+          <div className="space-y-4">
+            {categoria.faq.map((item) => (
+              <div key={item.pergunta} className="bg-card border rounded-xl p-5">
+                <h3 className="font-bold mb-2">{item.pergunta}</h3>
+                <p className="text-muted-foreground">{item.resposta}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <RelatedLinks
         title="Outras categorias"

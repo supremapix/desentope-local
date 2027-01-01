@@ -13,6 +13,10 @@ export interface BlogCategoria {
   titulo: string;
   descricao: string;
   intro: string;
+  /** Seção única ligando a categoria ao diretório ("perto de mim"/bairro) */
+  guiaPertoDeMim?: BlogSecao;
+  /** FAQ da categoria (visível + FAQPage) */
+  faq?: BlogFAQ[];
 }
 
 export interface BlocoTabela {
@@ -57,6 +61,25 @@ export const blogCategorias: BlogCategoria[] = [
       'Guias práticos de desentupimento de vaso, pia, ralo e esgoto em Curitiba e RMC: causas, soluções, preços reais e quando chamar profissional.',
     intro:
       'Tudo sobre entupimentos: como identificar a origem, o que resolver sozinho com segurança, quando o problema está na rede da Sanepar e quanto custa cada tipo de desentupimento em Curitiba e na Região Metropolitana.',
+    guiaPertoDeMim: {
+      h2: 'Onde encontrar desentupidora perto de você em Curitiba e na RMC',
+      paragrafos: [
+        'Depois de entender o tipo de entupimento nos guias acima, o passo seguinte é encontrar uma desentupidora que atenda o seu endereço. No Serviços no Bairro, as empresas de desentupimento ficam reunidas nas páginas de serviço e nos guias de bairro: quem mora no Centro, no Batel, no Água Verde, no Portão ou no Pinheirinho pode começar pelo guia do próprio bairro e comparar as opções que atendem a região.',
+        'Ao pedir o orçamento, informe o ponto do entupimento (vaso, pia, ralo ou rede de esgoto), se o problema se repete e se outros pontos da casa foram afetados. Com essas informações, a empresa indica a técnica adequada — desentupimento manual, hidrojateamento ou vídeo inspeção — e o valor antes de sair para o atendimento, sem você precisar repetir a explicação para cada orçamento.',
+      ],
+    },
+    faq: [
+      {
+        pergunta: 'Como encontrar uma desentupidora perto de mim em Curitiba?',
+        resposta:
+          'Use os guias de bairro do Serviços no Bairro: abra a página do seu bairro em Curitiba ou da sua cidade na Região Metropolitana e veja as empresas de desentupimento que atendem a região, com contato direto para pedir orçamento pelo WhatsApp.',
+      },
+      {
+        pergunta: 'Os guias de desentupimento mostram preços?',
+        resposta:
+          'Sim. Os guias desta categoria trazem as faixas de preço praticadas em Curitiba e na RMC para cada tipo de desentupimento, para você comparar com o orçamento recebido. O valor final depende do ponto do entupimento, da técnica necessária e do acesso ao local, e é confirmado pela empresa antes do serviço.',
+      },
+    ],
   },
   {
     slug: 'encanamento',
@@ -66,6 +89,25 @@ export const blogCategorias: BlogCategoria[] = [
       'Guias de encanamento em Curitiba: como localizar vazamento, conta de água alta, troca de tubulação antiga e reparos hidráulicos com preços reais.',
     intro:
       'Vazamentos, pressão baixa, tubulação antiga de ferro galvanizado e conta de água fora do normal. Conteúdo técnico para entender o problema antes de contratar um encanador em Curitiba e RMC.',
+    guiaPertoDeMim: {
+      h2: 'Onde encontrar encanador perto de você em Curitiba e na RMC',
+      paragrafos: [
+        'Com o problema identificado pelos guias acima — vazamento oculto, conta de água alta ou tubulação antiga —, a contratação fica mais simples: no Serviços no Bairro, os encanadores e caça-vazamentos aparecem nas páginas de serviço e nos guias de bairro. Quem está no Boqueirão, no Cajuru, no Sítio Cercado ou em São José dos Pinhais, Pinhais e Colombo encontra as empresas que atendem a sua região reunidas num só lugar.',
+        'Para o orçamento sair preciso, envie a conta de água dos últimos meses (se ela subiu), fotos do ponto aparente do vazamento e a idade aproximada da tubulação. Esses dados ajudam o encanador a levar o equipamento certo — como o geofone para caça-vazamento — já na primeira visita.',
+      ],
+    },
+    faq: [
+      {
+        pergunta: 'Como encontrar um encanador perto de mim em Curitiba?',
+        resposta:
+          'Abra o guia do seu bairro no Serviços no Bairro ou a página do serviço de encanamento e veja as empresas que atendem a sua região em Curitiba e na Região Metropolitana, com telefone e WhatsApp para contato direto.',
+      },
+      {
+        pergunta: 'O que informar ao encanador antes da visita?',
+        resposta:
+          'Informe onde o vazamento aparece (ou os sinais dele, como mancha e conta de água alta), se há registro ou válvula acessível no imóvel e a idade da tubulação. Com isso, o profissional define se precisa de caça-vazamento com equipamento eletrônico e já leva o material provável do reparo.',
+      },
+    ],
   },
   {
     slug: 'manutencao-preventiva',
@@ -75,6 +117,25 @@ export const blogCategorias: BlogCategoria[] = [
       'Rotinas de manutenção preventiva hidráulica para casas, prédios e comércios em Curitiba: caixa de gordura, fossa, caixa d’água e rede de esgoto.',
     intro:
       'Manutenção programada custa uma fração de uma emergência. Veja as rotinas recomendadas para caixa de gordura, fossa séptica, caixa d’água e prumadas em imóveis de Curitiba e da Região Metropolitana.',
+    guiaPertoDeMim: {
+      h2: 'Onde encontrar empresa de manutenção preventiva em Curitiba e na RMC',
+      paragrafos: [
+        'Os guias desta categoria mostram o que entra em cada rotina — caixa de gordura, fossa, caixa d’água e rede de esgoto. Para executar a rotina, o Serviços no Bairro reúne as empresas de manutenção nas páginas de serviço e nos guias de bairro e de cidade: condomínios e comércios no Centro, no Água Verde e em Santa Felicidade, e casas nos bairros e cidades da Região Metropolitana encontram quem atende a região sem sair do portal.',
+        'Ao pedir a proposta, informe o tipo de imóvel (casa, prédio ou comércio), quantos pontos entram na rotina e a data da última manutenção de cada item. Com esse histórico, a empresa monta o calendário preventivo com as periodicidades recomendadas nos guias e um valor fechado por visita programada.',
+      ],
+    },
+    faq: [
+      {
+        pergunta: 'Como encontrar empresa de manutenção preventiva perto de mim em Curitiba?',
+        resposta:
+          'Use as páginas de serviço e os guias de bairro do Serviços no Bairro: elas reúnem as empresas que fazem manutenção preventiva hidráulica na sua região de Curitiba ou da Região Metropolitana, com contato direto para montar o calendário de visitas.',
+      },
+      {
+        pergunta: 'Manutenção preventiva vale para casas ou só para prédios e comércios?',
+        resposta:
+          'Vale para os dois. Prédios e comércios têm rotinas obrigatórias e maior volume de uso, mas casas também se beneficiam: limpeza programada da caixa de gordura e da fossa e revisão da caixa d’água evitam o entupimento e o refluxo que viram emergência — os guias desta categoria trazem a periodicidade recomendada para cada caso.',
+      },
+    ],
   },
 ];
 
